@@ -3,32 +3,38 @@
     {
       "src": "img/featured/printing-bay-bridge-to-embarcadero.jpg",
       "thumb": "img/featured/thumbs/printing-bay-bridge-to-embarcadero.jpg",
-      "alt": "Printing bay bridge to embarcadero"
+      "caption": "Bay Bridge to Embarcadero",
+      "alt": "Bay Bridge to Embarcadero"
     },
     {
       "src": "img/featured/printing-bay-bridge-to-embarcadero-17.jpg",
       "thumb": "img/featured/thumbs/printing-bay-bridge-to-embarcadero-17.jpg",
-      "alt": "Printing bay bridge to embarcadero 17"
+      "caption": "Bay Bridge to Embarcadero",
+      "alt": "Bay Bridge to Embarcadero"
     },
     {
       "src": "img/featured/portfolio-holi-9.jpg",
       "thumb": "img/featured/thumbs/portfolio-holi-9.jpg",
-      "alt": "Portfolio holi 9"
+      "caption": "Holi",
+      "alt": "Holi"
     },
     {
       "src": "img/featured/portfolio-favored-child.jpg",
       "thumb": "img/featured/thumbs/portfolio-favored-child.jpg",
-      "alt": "Portfolio favored child"
+      "caption": "Favored Child",
+      "alt": "Favored Child"
     },
     {
       "src": "img/featured/iron.jpg",
       "thumb": "img/featured/thumbs/iron.jpg",
+      "caption": "Iron",
       "alt": "Iron"
     },
     {
       "src": "img/featured/h-fountain-from-ground-level.jpg",
       "thumb": "img/featured/thumbs/h-fountain-from-ground-level.jpg",
-      "alt": "H fountain from ground level"
+      "caption": "H, fountain from ground level",
+      "alt": "H, fountain from ground level"
     },
     {
       "src": "img/featured/dsc-1011.jpg",
@@ -58,17 +64,20 @@
     {
       "src": "img/featured/cathedral2.jpg",
       "thumb": "img/featured/thumbs/cathedral2.jpg",
-      "alt": "Cathedral2"
+      "caption": "Cathedral",
+      "alt": "Cathedral"
     },
     {
       "src": "img/featured/cathedral-3.jpg",
       "thumb": "img/featured/thumbs/cathedral-3.jpg",
-      "alt": "Cathedral 3"
+      "caption": "Cathedral",
+      "alt": "Cathedral"
     },
     {
       "src": "img/featured/big-ben.jpg",
       "thumb": "img/featured/thumbs/big-ben.jpg",
-      "alt": "Big ben"
+      "caption": "Big Ben",
+      "alt": "Big Ben"
     }
   ]
 }
