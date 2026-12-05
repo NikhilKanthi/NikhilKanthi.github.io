@@ -100,16 +100,64 @@ def main():
                 print(f"  removing {f}")
                 os.remove(os.path.join(d, f))
 
+    # Captions come from the original file names: "Holi-9.jpg" → "Holi", "Big Ben.jpg" → "Big Ben".
+    captions = {}
+    for p in tagged:
+        name = os.path.splitext(os.path.basename(p))[0]
+        if re.match(r"^(dsc|img|_?mg|dji)[-_]?\d+$", name, re.I):
+            continue  # camera file names make bad captions
+        name = re.sub(r"[-_ ]*\d+$", "", name).strip(" ,-_")
+        captions[slug(p)] = name[:1].upper() + name[1:]
+    with open(os.path.join(SITE, "data", "featured-captions.json"), "w") as fh:
+        json.dump(captions, fh, indent=2, sort_keys=True)
+
     subprocess.run(["node", "scripts/fetch-feeds.mjs"], cwd=SITE, capture_output=True)  # refresh data/featured.json
     if "--no-publish" in sys.argv:
         print("Not published (--no-publish).")
         return
-    subprocess.run(["git", "add", "-A", "img/featured", "data/featured.json"], cwd=SITE, check=True)
-    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=SITE).returncode == 0:
-        print("Nothing changed; the site is already up to date.")
+    publish(len(wanted))
+
+
+# Apple's git is far newer than the old one earlier on this Mac's PATH, and HTTP/1.1 is
+# sturdier than HTTP/2 for big uploads. Photos go up a few at a time, with retries,
+# because a single large upload kept getting cut off.
+GIT = ["/usr/bin/git" if os.path.exists("/usr/bin/git") else "git", "-c", "http.version=HTTP/1.1"]
+
+
+def git(*args, check=True):
+    return subprocess.run(GIT + list(args), cwd=SITE, check=check, capture_output=True, text=True)
+
+
+def push():
+    for attempt in range(4):
+        if git("push", "-q", "origin", "main", check=False).returncode == 0:
+            return
+        print(f"  upload interrupted, retrying ({attempt + 1}/3)…")
+    sys.exit("Couldn't reach GitHub. Your photos are saved; double-click again later to finish publishing.")
+
+
+def publish(total):
+    git("add", "-A", "img/featured", "data/featured.json", "data/featured-captions.json")
+    changed = [l[3:] for l in git("diff", "--cached", "--name-status").stdout.splitlines()]
+    if not changed:
+        if git("status", "-sb").stdout.find("ahead") != -1:
+            push()  # finish an upload that failed last time
+            print("Published.")
+        else:
+            print("Nothing changed; the site is already up to date.")
         return
-    subprocess.run(["git", "commit", "-qm", f"Update selected photos ({len(wanted)})"], cwd=SITE, check=True)
-    subprocess.run(["git", "push", "-q", "origin", "main"], cwd=SITE, check=True)
+    git("reset", "-q")
+    added = sorted(set(f for f in (os.path.basename(p) for p in changed if p.startswith("img/featured/") and p.endswith(".jpg"))))
+    for i in range(0, len(added), 3):
+        for f in added[i:i + 3]:
+            git("add", "-A", f"img/featured/{f}", f"img/featured/thumbs/{f}")
+        git("commit", "-qm", f"Update selected photos ({min(i + 3, len(added))} of {len(added)} changes)")
+        push()
+        print(f"  uploaded {min(i + 3, len(added))}/{len(added)}")
+    git("add", "-A", "img/featured", "data/featured.json", "data/featured-captions.json")
+    if git("diff", "--cached", "--quiet", check=False).returncode:
+        git("commit", "-qm", f"Update selected photos ({total})")
+        push()
     print("Published. The site updates in about a minute: https://nikhilkanthi.github.io/photos.html")
 
 

@@ -102,11 +102,14 @@ async function featured() {
     .sort()
     .reverse();
   const thumbs = new Set(await readdir("img/featured/thumbs").catch(() => []));
+  // Written by scripts/sync-featured.py from the original file names.
+  const captions = JSON.parse(await readFile("data/featured-captions.json", "utf8").catch(() => "{}"));
   const photos = files.map((f) => ({
     src: `img/featured/${f}`,
     ...(thumbs.has(f) ? { thumb: `img/featured/thumbs/${f}` } : {}),
+    ...(captions[f] ? { caption: captions[f] } : {}),
     // "2026-12-05-chicago-river-at-dusk.jpg" → "Chicago river at dusk"
-    alt: /(^|[-_])(dsc|img|_?mg|dji)[-_]?\d+/i.test(f) ? "Photograph by Nikhil Kanthi" : f.replace(/\.[^.]+$/, "").replace(/^\d{4}-\d{2}-\d{2}-?/, "").replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase()) || "Photograph by Nikhil Kanthi",
+    alt: captions[f] || (/(^|[-_])(dsc|img|_?mg|dji)[-_]?\d+/i.test(f) ? "Photograph by Nikhil Kanthi" : f.replace(/\.[^.]+$/, "").replace(/^\d{4}-\d{2}-\d{2}-?/, "").replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase()) || "Photograph by Nikhil Kanthi"),
   }));
   await writeFile("data/featured.json", JSON.stringify({ photos }, null, 2));
   console.log(`Featured: ${photos.length} photos`);
