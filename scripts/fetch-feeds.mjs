@@ -8,6 +8,8 @@ import { writeFile, readFile } from "node:fs/promises";
 const MEDIUM_USER = "nikhilkanthi";
 const POSTS = 3;
 const PHOTOS = 9;
+// @nikhilandcamera's Instagram account ID (shown in the Meta dashboard; not a secret).
+const IG_USER_ID = "17841415556543328";
 
 const decode = (s) =>
   s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
@@ -82,7 +84,7 @@ async function facebookStyleMedia(token, fields) {
     return { ok: r.ok, status: r.status, body };
   };
   const errOf = (x) => x.body?.error?.message || JSON.stringify(x.body).slice(0, 160);
-  const ids = new Set();
+  const ids = new Set([IG_USER_ID]);
 
   // 1. Ask Meta what this token is allowed to touch; Instagram scopes list the account ids.
   const dbg = await get(`https://graph.facebook.com/v21.0/debug_token?input_token=${token}`);
