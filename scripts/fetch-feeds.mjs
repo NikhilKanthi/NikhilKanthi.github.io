@@ -94,9 +94,22 @@ async function facebookStyleMedia(token, fields) {
   } else console.log(`Instagram: debug_token ${dbg.status}: ${errOf(dbg)}`);
 
   // 2. The token's own identity, and any Pages with linked Instagram accounts.
-  const me = await get(`https://graph.facebook.com/v21.0/me?fields=id,username`);
+  const me = await get(`https://graph.facebook.com/v21.0/me?fields=id`);
   if (me.ok && me.body.id) ids.add(me.body.id); else console.log(`Instagram: /me ${me.status}: ${errOf(me)}`);
+  const perms = await get(`https://graph.facebook.com/v21.0/me/permissions`);
+  console.log(`Instagram: granted permissions = ${(perms.body.data || []).filter((x) => x.status === "granted").map((x) => x.permission).join(", ") || errOf(perms)}`);
   const pages = await get(`https://graph.facebook.com/v21.0/me/accounts?fields=instagram_business_account`);
+  console.log(`Instagram: Facebook Pages found = ${(pages.body.data || []).length}`);
+  // Instagram accounts attached to a business portfolio the user belongs to.
+  const biz = await get(`https://graph.facebook.com/v21.0/me/businesses?fields=id`);
+  console.log(`Instagram: business portfolios found = ${(biz.body.data || []).length}${biz.ok ? "" : " (" + errOf(biz) + ")"}`);
+  for (const b of biz.body.data || []) {
+    for (const edge of ["owned_instagram_accounts", "instagram_business_accounts", "instagram_accounts"]) {
+      const r = await get(`https://graph.facebook.com/v21.0/${b.id}/${edge}?fields=id,username`);
+      console.log(`Instagram: portfolio ${edge} → ${r.ok ? (r.body.data || []).length + " account(s)" : r.status + " " + errOf(r)}`);
+      for (const a of r.body.data || []) ids.add(a.id);
+    }
+  }
   for (const p of pages.body.data || []) if (p.instagram_business_account) ids.add(p.instagram_business_account.id);
 
   // 3. Try media on each candidate, on both hosts, plus the token's own /me/media.
