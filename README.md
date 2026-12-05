@@ -2,7 +2,9 @@
 
 My personal site: photographs, writing and career. Plain HTML, CSS and JavaScript, with no build step.
 
-- `index.html`: home page, with Instagram photos and the latest Medium essays
+- `index.html`: home page, with a preview of the latest photos and essays
+- `photos.html`: a rotating featured slideshow plus the full Instagram feed
+- `writing.html`: every essay from the Medium feed
 - `career.html`: the résumé, written out (with `resume.pdf` to download)
 - `data/*.json`: feed data, refreshed every morning by `.github/workflows/deploy.yml`
 - `scripts/fetch-feeds.mjs`: the script that refreshes it (`node scripts/fetch-feeds.mjs`)
@@ -25,3 +27,13 @@ Instagram only lets a site show your photos through its official API, which need
 4. Actions → "Refresh feeds and deploy" → Run workflow.
 
 The daily run refreshes the token, so it never expires as long as the site keeps deploying.
+
+## Featured photos (the slideshow on photos.html)
+
+Pick photos on your Mac and run, from this folder:
+
+```sh
+scripts/add-featured.sh ~/Desktop/chicago-river-at-dusk.jpg ~/Desktop/blue-ridge.jpg
+```
+
+It resizes them, strips location data, uses the file name as the caption and publishes. To remove one, delete it from `img/featured/` and run `scripts/add-featured.sh --publish`.

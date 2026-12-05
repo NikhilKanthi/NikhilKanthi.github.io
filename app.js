@@ -1,4 +1,4 @@
-// Renders the live feeds. data/*.json is refreshed daily by GitHub Actions
+// Renders previews of the live feeds (full versions: photos.html, writing.html). data/*.json is refreshed daily by GitHub Actions
 // (scripts/fetch-feeds.mjs), so the page always shows the latest posts and photos.
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -6,7 +6,7 @@ const fmtDate = (iso) => new Date(iso + "T12:00:00").toLocaleDateString("en-US",
 const load = (path) => fetch(path, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 
 load("data/medium.json").then((feed) => {
-  const posts = feed?.posts ?? [];
+  const posts = (feed?.posts ?? []).slice(0, 3);
   if (!posts.length) { $("posts").innerHTML = `<p class="empty">Essays live on <a href="https://medium.com/@nikhilkanthi">Medium</a>.</p>`; return; }
   $("posts").innerHTML = posts.map((p, i) => `
     <a class="post ${i === 0 ? "post-lead" : ""}" href="${esc(p.url)}">
@@ -21,7 +21,7 @@ load("data/medium.json").then((feed) => {
 });
 
 load("data/instagram.json").then((feed) => {
-  const photos = feed?.photos ?? [];
+  const photos = (feed?.photos ?? []).slice(0, 9);
   const profile = feed?.profile ?? "https://www.instagram.com/nikhilandcamera/";
   if (!photos.length) {
     $("photo-grid").outerHTML = `

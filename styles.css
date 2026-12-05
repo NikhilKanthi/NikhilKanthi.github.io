@@ -58,6 +58,7 @@ h1 { font: 600 clamp(44px, 8vw, 76px)/1.02 var(--serif); margin: 0 0 20px; lette
 .post p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
 .read { font-size: 14px; color: var(--accent); }
 .empty { color: var(--muted); }
+.more-row { margin: 28px 0 0; text-align: center; }
 
 .links { display: flex; flex-wrap: wrap; gap: 24px; font: 400 22px var(--serif); margin: 0; }
 

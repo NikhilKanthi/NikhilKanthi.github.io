@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photographs · Nikhil Kanthi</title>
+  <meta name="description" content="Photographs by Nikhil Kanthi: a featured rotation and the full @nikhilandcamera Instagram feed." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="photos.css" />
+</head>
+<body>
+  <header class="wrap top">
+    <a class="mark" href="index.html">NK</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="photos.html" aria-current="page">Photos</a>
+      <a href="writing.html">Writing</a>
+      <a href="career.html">Career</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="ph-intro">
+      <h1 class="ph-title">Photographs</h1>
+      <a class="more ph-ig" href="https://www.instagram.com/nikhilandcamera/">@nikhilandcamera on Instagram →</a>
+    </section>
+
+    <section class="ph-featured" id="ph-featured" hidden aria-labelledby="ph-featured-h">
+      <h2 id="ph-featured-h">Featured</h2>
+      <div class="ph-slider" id="ph-slider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured photographs">
+        <div class="ph-stage" id="ph-stage" aria-live="polite"></div>
+        <button class="ph-nav ph-prev" id="ph-prev" type="button" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="ph-nav ph-next" id="ph-next" type="button" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="ph-meta">
+        <p class="ph-caption" id="ph-caption"></p>
+        <div class="ph-dots" id="ph-dots" role="group" aria-label="Choose photo"></div>
+      </div>
+    </section>
+
+    <section class="ph-feed" id="ph-feed" aria-labelledby="ph-feed-h">
+      <div class="section-head">
+        <h2 id="ph-feed-h">From Instagram</h2>
+        <span class="more ph-count" id="ph-count" aria-live="polite"></span>
+      </div>
+      <div class="ph-grid" id="ph-grid"></div>
+      <div class="ph-more-wrap">
+        <button class="btn ph-load" id="ph-load" type="button" hidden>Load more</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><small>© 2026 Nikhil Kanthi</small></footer>
+
+  <script src="photos.js"></script>
+</body>
+</html>
