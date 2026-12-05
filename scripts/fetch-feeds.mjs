@@ -48,6 +48,9 @@ async function instagram() {
   const kind = token.startsWith("IG") ? "Instagram-login" : token.startsWith("EAA") ? "Facebook-login" : "unrecognized";
   console.log(`Instagram: token type ${kind} (starts "${token.slice(0, 3)}", ${token.length} chars, raw secret ${process.env.IG_TOKEN.length} chars)`);
 
+  // Never send a token that isn't from Meta (e.g. a GitHub token pasted by mistake) to Meta's servers.
+  if (kind === "unrecognized") throw new Error("Instagram: IG_TOKEN doesn't look like a Meta token (expected it to start with IG or EAA). Re-copy it from the Meta dashboard.");
+
   const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
   let res;
   if (kind === "Facebook-login") {
