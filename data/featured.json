@@ -1,3 +1,74 @@
 {
-  "photos": []
+  "photos": [
+    {
+      "src": "img/featured/printing-bay-bridge-to-embarcadero.jpg",
+      "thumb": "img/featured/thumbs/printing-bay-bridge-to-embarcadero.jpg",
+      "alt": "Printing bay bridge to embarcadero"
+    },
+    {
+      "src": "img/featured/printing-bay-bridge-to-embarcadero-17.jpg",
+      "thumb": "img/featured/thumbs/printing-bay-bridge-to-embarcadero-17.jpg",
+      "alt": "Printing bay bridge to embarcadero 17"
+    },
+    {
+      "src": "img/featured/portfolio-holi-9.jpg",
+      "thumb": "img/featured/thumbs/portfolio-holi-9.jpg",
+      "alt": "Portfolio holi 9"
+    },
+    {
+      "src": "img/featured/portfolio-favored-child.jpg",
+      "thumb": "img/featured/thumbs/portfolio-favored-child.jpg",
+      "alt": "Portfolio favored child"
+    },
+    {
+      "src": "img/featured/iron.jpg",
+      "thumb": "img/featured/thumbs/iron.jpg",
+      "alt": "Iron"
+    },
+    {
+      "src": "img/featured/h-fountain-from-ground-level.jpg",
+      "thumb": "img/featured/thumbs/h-fountain-from-ground-level.jpg",
+      "alt": "H fountain from ground level"
+    },
+    {
+      "src": "img/featured/dsc-1011.jpg",
+      "thumb": "img/featured/thumbs/dsc-1011.jpg",
+      "alt": "Photograph by Nikhil Kanthi"
+    },
+    {
+      "src": "img/featured/dsc-0742.jpg",
+      "thumb": "img/featured/thumbs/dsc-0742.jpg",
+      "alt": "Photograph by Nikhil Kanthi"
+    },
+    {
+      "src": "img/featured/dsc-0671.jpg",
+      "thumb": "img/featured/thumbs/dsc-0671.jpg",
+      "alt": "Photograph by Nikhil Kanthi"
+    },
+    {
+      "src": "img/featured/dsc-0128.jpg",
+      "thumb": "img/featured/thumbs/dsc-0128.jpg",
+      "alt": "Photograph by Nikhil Kanthi"
+    },
+    {
+      "src": "img/featured/dsc-0073.jpg",
+      "thumb": "img/featured/thumbs/dsc-0073.jpg",
+      "alt": "Photograph by Nikhil Kanthi"
+    },
+    {
+      "src": "img/featured/cathedral2.jpg",
+      "thumb": "img/featured/thumbs/cathedral2.jpg",
+      "alt": "Cathedral2"
+    },
+    {
+      "src": "img/featured/cathedral-3.jpg",
+      "thumb": "img/featured/thumbs/cathedral-3.jpg",
+      "alt": "Cathedral 3"
+    },
+    {
+      "src": "img/featured/big-ben.jpg",
+      "thumb": "img/featured/thumbs/big-ben.jpg",
+      "alt": "Big ben"
+    }
+  ]
 }
