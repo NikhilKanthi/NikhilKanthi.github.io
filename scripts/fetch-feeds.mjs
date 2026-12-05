@@ -54,11 +54,7 @@ async function instagram() {
   const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
   let res;
   if (kind === "Facebook-login") {
-    // Facebook-style token: find the Instagram account linked through a Page, then read its media.
-    const pages = await (await fetch(`https://graph.facebook.com/v21.0/me/accounts?fields=instagram_business_account&access_token=${token}`)).json();
-    const igId = pages.data?.find((p) => p.instagram_business_account)?.instagram_business_account.id;
-    if (!igId) throw new Error(`Instagram: no Instagram account found for this Facebook token: ${JSON.stringify(pages.error || pages)}`);
-    res = await fetch(`https://graph.facebook.com/v21.0/${igId}/media?fields=${fields}&limit=25&access_token=${token}`);
+    res = await facebookStyleMedia(token, fields);
   } else {
     // Extend the long-lived token's 60-day life every time this runs.
     await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`).catch(() => {});
@@ -74,6 +70,47 @@ async function instagram() {
   const prev = JSON.parse(await readFile("data/instagram.json", "utf8").catch(() => "{}"));
   await writeFile("data/instagram.json", JSON.stringify({ ...prev, updated: new Date().toISOString(), photos }, null, 2));
   console.log(`Instagram: ${photos.length} photos`);
+}
+
+// Facebook-style (EAA…) tokens, e.g. from Meta's "Unified login": work out which Instagram
+// account the token may read, then try each endpoint Meta might serve its media from.
+// Logs only statuses and Meta's error messages, never the token.
+async function facebookStyleMedia(token, fields) {
+  const get = async (url) => {
+    const r = await fetch(`${url}${url.includes("?") ? "&" : "?"}access_token=${token}`);
+    const body = await r.json().catch(() => ({}));
+    return { ok: r.ok, status: r.status, body };
+  };
+  const errOf = (x) => x.body?.error?.message || JSON.stringify(x.body).slice(0, 160);
+  const ids = new Set();
+
+  // 1. Ask Meta what this token is allowed to touch; Instagram scopes list the account ids.
+  const dbg = await get(`https://graph.facebook.com/v21.0/debug_token?input_token=${token}`);
+  if (dbg.ok) {
+    const d = dbg.body.data || {};
+    console.log(`Instagram: token scopes = ${(d.scopes || []).join(", ")}`);
+    for (const g of d.granular_scopes || []) if (/instagram/.test(g.scope)) (g.target_ids || []).forEach((id) => ids.add(id));
+    if (d.user_id) ids.add(d.user_id);
+  } else console.log(`Instagram: debug_token ${dbg.status}: ${errOf(dbg)}`);
+
+  // 2. The token's own identity, and any Pages with linked Instagram accounts.
+  const me = await get(`https://graph.facebook.com/v21.0/me?fields=id,username`);
+  if (me.ok && me.body.id) ids.add(me.body.id); else console.log(`Instagram: /me ${me.status}: ${errOf(me)}`);
+  const pages = await get(`https://graph.facebook.com/v21.0/me/accounts?fields=instagram_business_account`);
+  for (const p of pages.body.data || []) if (p.instagram_business_account) ids.add(p.instagram_business_account.id);
+
+  // 3. Try media on each candidate, on both hosts, plus the token's own /me/media.
+  const attempts = [
+    ...[...ids].flatMap((id) => [`https://graph.facebook.com/v21.0/${id}/media`, `https://graph.instagram.com/${id}/media`]),
+    `https://graph.facebook.com/v21.0/me/media`,
+    `https://graph.instagram.com/me/media`,
+  ];
+  for (const base of attempts) {
+    const r = await fetch(`${base}?fields=${fields}&limit=25&access_token=${token}`);
+    if (r.ok) { console.log(`Instagram: media found via ${base.replace(/\d{6,}/, "<id>")}`); return r; }
+    console.log(`Instagram: ${base.replace(/\d{6,}/, "<id>")} → ${r.status}: ${((await r.json().catch(() => ({}))).error || {}).message || ""}`);
+  }
+  throw new Error("Instagram: no endpoint returned media for this token (see attempts above).");
 }
 
 let failed = false;
