@@ -41,12 +41,26 @@ async function medium() {
 }
 
 async function instagram() {
-  const token = process.env.IG_TOKEN;
+  // Pasted tokens often pick up quotes, spaces or a trailing newline.
+  const token = (process.env.IG_TOKEN || "").trim().replace(/^["']+|["']+$/g, "").replace(/\s+/g, "");
   if (!token) { console.log("Instagram: no IG_TOKEN set, keeping existing data/instagram.json"); return; }
-  // Extend the long-lived token's 60-day life every time this runs.
-  await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`).catch(() => {});
+  // Safe diagnostics: token type prefix and length only, never the token.
+  const kind = token.startsWith("IG") ? "Instagram-login" : token.startsWith("EAA") ? "Facebook-login" : "unrecognized";
+  console.log(`Instagram: token type ${kind} (starts "${token.slice(0, 3)}", ${token.length} chars, raw secret ${process.env.IG_TOKEN.length} chars)`);
+
   const fields = "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp";
-  const res = await fetch(`https://graph.instagram.com/me/media?fields=${fields}&limit=25&access_token=${token}`);
+  let res;
+  if (kind === "Facebook-login") {
+    // Facebook-style token: find the Instagram account linked through a Page, then read its media.
+    const pages = await (await fetch(`https://graph.facebook.com/v21.0/me/accounts?fields=instagram_business_account&access_token=${token}`)).json();
+    const igId = pages.data?.find((p) => p.instagram_business_account)?.instagram_business_account.id;
+    if (!igId) throw new Error(`Instagram: no Instagram account found for this Facebook token: ${JSON.stringify(pages.error || pages)}`);
+    res = await fetch(`https://graph.facebook.com/v21.0/${igId}/media?fields=${fields}&limit=25&access_token=${token}`);
+  } else {
+    // Extend the long-lived token's 60-day life every time this runs.
+    await fetch(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${token}`).catch(() => {});
+    res = await fetch(`https://graph.instagram.com/me/media?fields=${fields}&limit=25&access_token=${token}`);
+  }
   if (!res.ok) throw new Error(`Instagram API returned ${res.status}: ${await res.text()}`);
   const { data } = await res.json();
   const photos = data
