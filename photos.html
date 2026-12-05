@@ -12,7 +12,10 @@
 </head>
 <body>
   <header class="wrap top">
-    <a class="mark" href="index.html">NK</a>
+    <div class="brand">
+      <a class="mark" href="index.html">NK</a>
+      <h1 class="page-title">Photographs</h1>
+    </div>
     <nav>
       <a href="index.html">Home</a>
       <a href="photos.html" aria-current="page">Photos</a>
@@ -22,11 +25,6 @@
   </header>
 
   <main class="wrap">
-    <section class="ph-intro">
-      <h1 class="ph-title">Photographs</h1>
-      <a class="more ph-ig" href="https://www.instagram.com/nikhilandcamera/">@nikhilandcamera on Instagram →</a>
-    </section>
-
     <section class="ph-featured" id="ph-featured" hidden aria-labelledby="ph-featured-h">
       <h2 id="ph-featured-h">Selected work</h2>
       <div class="ph-slider" id="ph-slider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured photographs">
@@ -48,7 +46,10 @@
     <section class="ph-feed" id="ph-feed" aria-labelledby="ph-feed-h">
       <div class="section-head">
         <h2 id="ph-feed-h">From Instagram</h2>
-        <span class="more ph-count" id="ph-count" aria-live="polite"></span>
+        <span class="ph-feed-links">
+          <span class="more ph-count" id="ph-count" aria-live="polite"></span>
+          <a class="more ph-ig" href="https://www.instagram.com/nikhilandcamera/">@nikhilandcamera on Instagram →</a>
+        </span>
       </div>
       <div class="ph-grid" id="ph-grid"></div>
       <div class="ph-more-wrap">

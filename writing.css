@@ -1,7 +1,6 @@
 /* Writing page (writing.html). Shared tokens come from styles.css; everything here is prefixed wr-. */
-.wrap.wr-wide { max-width: 1140px; }
 
-.wr-head { padding: 40px 0 48px; }
+.wr-head { padding: 8px 0 40px; }
 .wr-title { font: 600 clamp(56px, 12vw, 128px)/0.95 var(--serif); letter-spacing: -0.035em; margin: 0 0 24px; }
 .wr-sub { font: 400 clamp(19px, 2.2vw, 24px)/1.45 var(--serif); color: var(--muted); max-width: 44ch; margin: 0; }
 .wr-follow { display: inline-block; margin-top: 6px; font: 500 15px var(--sans); color: var(--accent); white-space: nowrap; }

@@ -4,6 +4,7 @@
 .ph-intro { padding: 48px 0 36px; border-top: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
 .ph-title { font: 600 clamp(38px, 6vw, 60px)/1.02 var(--serif); letter-spacing: -0.02em; margin: 0; }
 .ph-ig { white-space: nowrap; }
+.ph-feed-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; }
 
 /* ---- Featured rotation ---- */
 .ph-featured[hidden], .ph-load[hidden] { display: none; }
