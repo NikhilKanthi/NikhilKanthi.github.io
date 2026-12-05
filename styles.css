@@ -1,0 +1,70 @@
+/* Shared by every page (index.html, career.html). Page-specific styles live in their own files. */
+:root {
+  --bg: #f7f4ee; --ink: #1d1b18; --muted: #6f6a62; --line: #e2dcd1; --accent: #b4532a; --card: #fffdf9;
+  --serif: "Fraunces", Georgia, serif; --sans: "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #141312; --ink: #ece7df; --muted: #9a948a; --line: #2b2926; --accent: #e08a5f; --card: #1b1a18; }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+img { max-width: 100%; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding-top: 28px; padding-bottom: 28px; }
+.mark { font: 600 20px var(--serif); text-decoration: none; }
+nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current="page"] { color: var(--ink); }
+
+section { padding: 40px 0; border-top: 1px solid var(--line); }
+h2 { font: 600 13px var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin: 0 0 24px; }
+h3 { font: 600 18px var(--serif); margin: 0 0 12px; }
+
+.btn { display: inline-block; padding: 10px 18px; border: 1px solid var(--ink); border-radius: 99px; text-decoration: none; font-size: 14px; }
+.btn:hover { background: var(--ink); color: var(--bg); }
+footer { padding: 40px 24px 60px; color: var(--muted); }
+
+/* ---- Home ---- */
+.hero { padding: 56px 0 48px; border-top: 0; }
+.headshot { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 28px; display: block; }
+h1 { font: 600 clamp(44px, 8vw, 76px)/1.02 var(--serif); margin: 0 0 20px; letter-spacing: -0.02em; }
+.lede { font: 400 clamp(20px, 2.6vw, 26px)/1.4 var(--serif); max-width: 32ch; margin: 0 0 16px; }
+.status { color: var(--muted); font-size: 15px; margin: 0; }
+
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+.section-head h2 { margin: 0; }
+.more { font-size: 14px; color: var(--muted); }
+
+.photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.photo-grid a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 4px; background: var(--line); }
+.photo-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.photo-grid a:hover img { transform: scale(1.04); }
+.ig-card { display: flex; flex-direction: column; gap: 6px; padding: 48px 32px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-decoration: none; color: var(--muted); }
+.ig-handle { font: 600 28px var(--serif); color: var(--ink); }
+
+.posts { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 24px; }
+.post { display: flex; flex-direction: column; text-decoration: none; }
+.post-lead { grid-column: 1 / -1; display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: center; }
+.post-img { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: var(--line); margin-bottom: 14px; }
+.post-lead .post-img { margin-bottom: 0; }
+.post-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+.post:hover .post-img img { transform: scale(1.03); }
+.post time { font-size: 13px; color: var(--muted); }
+.post h3 { font-size: 22px; line-height: 1.25; margin: 4px 0 8px; }
+.post-lead h3 { font-size: clamp(26px, 3.4vw, 34px); }
+.post p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+.read { font-size: 14px; color: var(--accent); }
+.empty { color: var(--muted); }
+
+.links { display: flex; flex-wrap: wrap; gap: 24px; font: 400 22px var(--serif); margin: 0; }
+
+@media (max-width: 640px) {
+  nav { gap: 14px; font-size: 13px; }
+  .hero { padding: 32px 0 36px; }
+  .photo-grid { gap: 4px; }
+  .posts, .post-lead { grid-template-columns: 1fr; }
+  .post-lead .post-img { margin-bottom: 14px; }
+}

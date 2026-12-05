@@ -1,0 +1,27 @@
+# nikhilkanthi.github.io
+
+My personal site: photographs, writing and career. Plain HTML, CSS and JavaScript, with no build step.
+
+- `index.html`: home page, with Instagram photos and the latest Medium essays
+- `career.html`: the résumé, written out (with `resume.pdf` to download)
+- `data/*.json`: feed data, refreshed every morning by `.github/workflows/deploy.yml`
+- `scripts/fetch-feeds.mjs`: the script that refreshes it (`node scripts/fetch-feeds.mjs`)
+
+## Preview locally
+
+```sh
+python3 -m http.server 4321
+```
+
+then open http://localhost:4321.
+
+## Instagram feed setup (one time)
+
+Instagram only lets a site show your photos through its official API, which needs a free professional (Creator) account and an access token:
+
+1. In the Instagram app: Settings → Account type and tools → Switch to professional account → Creator.
+2. At developers.facebook.com, create an app, add the **Instagram** product, choose **API setup with Instagram login**, add @nikhilandcamera, and generate an access token.
+3. In this repo on GitHub: Settings → Secrets and variables → Actions → New repository secret, named `IG_TOKEN`.
+4. Actions → "Refresh feeds and deploy" → Run workflow.
+
+The daily run refreshes the token, so it never expires as long as the site keeps deploying.
