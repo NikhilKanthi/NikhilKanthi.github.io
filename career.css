@@ -4,7 +4,7 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text
 
 /* Hero */
 .cv-hero { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; padding: 56px 0 40px; border-top: 0; }
-.cv-hero h1 { margin-bottom: 16px; }
+.cv-name { font: 600 clamp(44px, 8vw, 76px)/1.02 var(--serif); letter-spacing: -0.02em; text-transform: none; color: var(--ink); margin: 0 0 16px; }
 .cv-summary { font: 400 clamp(18px, 2.3vw, 22px)/1.45 var(--serif); max-width: 40ch; margin: 0 0 18px; }
 .cv-contact { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 15px; color: var(--muted); }
 .cv-contact a { text-decoration: none; }
@@ -14,7 +14,7 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text
 .btn-solid:hover { background: transparent; color: var(--ink); }
 
 /* Stat chips */
-.stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .stats li { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
 .stats strong { font: 600 24px/1.1 var(--serif); color: var(--accent); letter-spacing: -0.01em; }
 .stats span { font-size: 13px; line-height: 1.4; color: var(--muted); }
@@ -60,7 +60,7 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text
 @media (max-width: 640px) {
   .cv-hero { flex-direction: column; gap: 20px; padding: 32px 0 32px; }
   .cv-actions { padding-top: 0; }
-  .stats { grid-template-columns: 1fr 1fr; }
+  .stats { grid-template-columns: 1fr; }
   .stats strong { font-size: 20px; }
   .edu { grid-template-columns: 1fr; gap: 24px; }
   .stop { padding-left: 28px; }
@@ -76,7 +76,7 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text
   .wrap { max-width: none; padding: 0; }
   section { padding: 14px 0; border-top: 1px solid #ccc; }
   .cv-hero { padding: 0 0 12px; border-top: 0; }
-  .cv-hero h1 { font-size: 26pt; margin-bottom: 6px; }
+  .cv-name { font-size: 26pt; margin-bottom: 6px; }
   .cv-summary { font-size: 12pt; max-width: none; }
   .cv-contact a { color: #000; }
   h2 { margin-bottom: 10px; color: #000; }
