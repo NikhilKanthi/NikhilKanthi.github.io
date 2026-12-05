@@ -14,7 +14,7 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text
 .btn-solid:hover { background: transparent; color: var(--ink); }
 
 /* Stat chips */
-.stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stats { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .stats li { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
 .stats strong { font: 600 24px/1.1 var(--serif); color: var(--accent); letter-spacing: -0.01em; }
 .stats span { font-size: 13px; line-height: 1.4; color: var(--muted); }
@@ -60,7 +60,7 @@ nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; text
 @media (max-width: 640px) {
   .cv-hero { flex-direction: column; gap: 20px; padding: 32px 0 32px; }
   .cv-actions { padding-top: 0; }
-  .stats { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
   .stats strong { font-size: 20px; }
   .edu { grid-template-columns: 1fr; gap: 24px; }
   .stop { padding-left: 28px; }
