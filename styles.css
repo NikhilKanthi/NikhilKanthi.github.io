@@ -28,8 +28,9 @@ h3 { font: 600 18px var(--serif); margin: 0 0 12px; }
 footer { padding: 40px 24px 60px; color: var(--muted); }
 
 /* ---- Home ---- */
-.hero { padding: 56px 0 48px; border-top: 0; }
-.headshot { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 28px; display: block; }
+.hero { padding: 56px 0 48px; border-top: 0; display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); }
+.hero h1 { margin: 0; }
+.headshot { width: clamp(72px, 12vw, 112px); height: clamp(72px, 12vw, 112px); border-radius: 50%; object-fit: cover; display: block; flex-shrink: 0; }
 h1 { font: 600 clamp(44px, 8vw, 76px)/1.02 var(--serif); margin: 0 0 20px; letter-spacing: -0.02em; }
 .lede { font: 400 clamp(20px, 2.6vw, 26px)/1.4 var(--serif); max-width: 32ch; margin: 0 0 16px; }
 .status { color: var(--muted); font-size: 15px; margin: 0; }

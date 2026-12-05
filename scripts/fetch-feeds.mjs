@@ -101,10 +101,12 @@ async function featured() {
     .filter((f) => /\.(jpe?g|png|webp|avif)$/i.test(f))
     .sort()
     .reverse();
+  const thumbs = new Set(await readdir("img/featured/thumbs").catch(() => []));
   const photos = files.map((f) => ({
     src: `img/featured/${f}`,
+    ...(thumbs.has(f) ? { thumb: `img/featured/thumbs/${f}` } : {}),
     // "2026-12-05-chicago-river-at-dusk.jpg" → "Chicago river at dusk"
-    alt: f.replace(/\.[^.]+$/, "").replace(/^\d{4}-\d{2}-\d{2}-?/, "").replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase()) || "Photograph by Nikhil Kanthi",
+    alt: /(^|[-_])(dsc|img|_?mg|dji)[-_]?\d+/i.test(f) ? "Photograph by Nikhil Kanthi" : f.replace(/\.[^.]+$/, "").replace(/^\d{4}-\d{2}-\d{2}-?/, "").replace(/[-_]+/g, " ").replace(/^\w/, (c) => c.toUpperCase()) || "Photograph by Nikhil Kanthi",
   }));
   await writeFile("data/featured.json", JSON.stringify({ photos }, null, 2));
   console.log(`Featured: ${photos.length} photos`);

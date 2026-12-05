@@ -28,12 +28,9 @@ Instagram only lets a site show your photos through its official API, which need
 
 The daily run refreshes the token, so it never expires as long as the site keeps deploying.
 
-## Featured photos (the slideshow on photos.html)
+## Selected work (the slideshow and gallery on photos.html)
 
-Pick photos on your Mac and run, from this folder:
+1. In Finder, open `~/Desktop/Photography Portfolio`, select the photos you want, right-click → **Tags…** and add **Website**.
+2. Double-click **Update Website Photos** on the Desktop.
 
-```sh
-scripts/add-featured.sh ~/Desktop/chicago-river-at-dusk.jpg ~/Desktop/blue-ridge.jpg
-```
-
-It resizes them, strips location data, uses the file name as the caption and publishes. To remove one, delete it from `img/featured/` and run `scripts/add-featured.sh --publish`.
+Remove the tag and double-click again to take a photo down. `scripts/sync-featured.py` makes 2400px web copies and 600px thumbnails, strips camera and location metadata, and publishes. Originals are never changed or uploaded.

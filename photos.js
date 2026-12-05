@@ -70,8 +70,21 @@
       return '<button class="ph-dot" type="button" aria-label="Show photo ' + (i + 1) + '"></button>';
     }).join("");
 
+    // Gallery of every selected photo under the slideshow; click one to show it large.
+    var thumbsEl = document.getElementById("ph-thumbs");
+    if (thumbsEl && n > 1) {
+      thumbsEl.innerHTML = photos.map(function (p, i) {
+        var alt = p.alt || p.caption || "Photograph by Nikhil Kanthi";
+        return '<button class="ph-thumb" type="button" aria-label="Show photo ' + (i + 1) + '">' +
+          '<img loading="lazy" src="' + esc(safeUrl(p.thumb || p.src)) + '" alt="' + esc(alt) + '" /></button>';
+      }).join("");
+    }
+    // With many photos the dots get crowded; the gallery does the job instead.
+    if (n > 12) dotsEl.hidden = true;
+
     var slides = stage.querySelectorAll(".ph-slide");
     var dots = dotsEl.querySelectorAll(".ph-dot");
+    var thumbs = thumbsEl ? thumbsEl.querySelectorAll(".ph-thumb") : [];
     var current = -1;
     var timer = null;
     var hovering = false, focused = false;
@@ -85,9 +98,13 @@
       i = (i + n) % n;
       if (i === current) return;
       load(i); load(i + 1); load(i - 1);
-      if (current >= 0) { slides[current].classList.remove("is-active"); dots[current].removeAttribute("aria-current"); }
+      if (current >= 0) {
+        slides[current].classList.remove("is-active"); dots[current].removeAttribute("aria-current");
+        if (thumbs[current]) thumbs[current].removeAttribute("aria-current");
+      }
       slides[i].classList.add("is-active");
       dots[i].setAttribute("aria-current", "true");
+      if (thumbs[i]) thumbs[i].setAttribute("aria-current", "true");
       capEl.textContent = photos[i].caption || "";
       current = i;
     }
@@ -104,6 +121,12 @@
     next.addEventListener("click", function () { go(current + 1); });
     Array.prototype.forEach.call(dots, function (d, i) {
       d.addEventListener("click", function () { go(i); });
+    });
+    Array.prototype.forEach.call(thumbs, function (t, i) {
+      t.addEventListener("click", function () {
+        go(i);
+        slider.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      });
     });
 
     slider.addEventListener("keydown", function (e) {
