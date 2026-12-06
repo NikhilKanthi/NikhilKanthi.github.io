@@ -156,22 +156,15 @@ async function books() {
     summary: col("summary"), genre: col("genre"), kind: col("f/") };
   if (C.color < 0) throw new Error("Books sheet: no Color column");
 
-  // Summaries and categories live in data/book-notes.json; a "Summary" column in the sheet wins.
+  // Summaries live in data/book-notes.json; a "Summary" column in the sheet wins.
   const notes = JSON.parse(await readFile("data/book-notes.json", "utf8").catch(() => "{}"));
   const noteFor = (t) => (notes.books || {})[t] || {};
   // Reuse covers found on earlier runs so Open Library is only asked about new books.
   const prev = JSON.parse(await readFile("data/books.json", "utf8").catch(() => "{}"));
   const known = new Map((prev.books || []).map((b) => [`${b.title}|${b.author}`, { cover: b.cover }]));
 
-  // Without a category in book-notes.json, fall back on the sheet's own columns.
-  const guessCategory = (genre, kind) => {
-    if (/science fiction|sci-?fi/i.test(genre)) return "Science Fiction";
-    if (/fantasy/i.test(genre)) return "Fantasy";
-    if (/^bio$/i.test(kind) || /memoir|biograph/i.test(genre)) return "Biography";
-    if (/^(pd|pr)$/i.test(kind)) return "Personal Development";
-    if (/history/i.test(genre)) return "History";
-    return /^f$/i.test(kind) ? "General Fiction" : "General Non-Fiction";
-  };
+  // Fiction vs Non-Fiction comes from the sheet's F / NF / Bio / PD column.
+  const section = (kind) => (/^f$/i.test(kind.trim()) ? "Fiction" : "Non-Fiction");
 
   const all = [];
   for (const r of rows.slice(h + 1)) {
@@ -191,7 +184,7 @@ async function books() {
       title: b.title, author: b.author, cover: found.cover || "",
       published: b.published, // only the sheet's own year: Open Library's years proved unreliable
       summary: b.summary || note.summary || "",
-      category: note.category || guessCategory(b.genre, b.kind),
+      category: section(b.kind),
       readOrder: i,
     });
   }

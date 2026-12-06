@@ -1,5 +1,5 @@
 // Books page: renders data/books.json, built each morning from the Reading Hub sheet
-// by scripts/fetch-feeds.mjs. Books are grouped by category, most recently read first.
+// by scripts/fetch-feeds.mjs. Fiction, then Non-Fiction, each in the order I read them.
 (function () {
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
@@ -27,7 +27,7 @@
       const order = [...(data.categoryOrder || [])];
       books.forEach((b) => { if (!order.includes(b.category)) order.push(b.category); });
       root.innerHTML = order.map((cat) => {
-        const group = books.filter((b) => b.category === cat).sort((a, b) => b.readOrder - a.readOrder);
+        const group = books.filter((b) => b.category === cat).sort((a, b) => a.readOrder - b.readOrder); // in the order I read them
         if (!group.length) return "";
         return `<section class="bk-group"><h2>${esc(cat)}</h2><ol class="bk-grid">${group.map(bookHtml).join("")}</ol></section>`;
       }).join("");

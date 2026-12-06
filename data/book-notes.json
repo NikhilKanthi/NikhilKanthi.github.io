@@ -1,81 +1,59 @@
 {
-  "_about": "Summaries and categories for the Books page (only books shaded blue in the sheet appear). A 'Summary' column in the Reading Hub sheet overrides the summary here. Books without a category here are sorted using the sheet's Genre and F/NF/Bio/PD columns.",
+  "_about": "Summaries for the Books page (only books shaded blue in the sheet appear). A 'Summary' column in the Reading Hub sheet overrides the summary here. Fiction vs Non-Fiction comes from the sheet's F/NF/Bio/PD column.",
   "categoryOrder": [
-    "Science Fiction",
-    "Fantasy",
-    "Biography",
-    "Personal Development",
-    "History",
-    "General Fiction",
-    "General Non-Fiction"
+    "Fiction",
+    "Non-Fiction"
   ],
   "books": {
     "Neuromancer": {
-      "category": "Science Fiction",
       "summary": "A burned-out hacker is hired for one last job, a heist through cyberspace that leads him toward a powerful artificial intelligence."
     },
     "Termination Shock": {
-      "category": "Science Fiction",
       "summary": "A Texas billionaire launches a rogue scheme to cool the overheating planet, setting off consequences that ripple around the world."
     },
     "Foundation": {
-      "category": "Science Fiction",
       "summary": "As the Galactic Empire begins to collapse, mathematician Hari Seldon sets up a Foundation to shorten the dark age to come."
     },
     "Childhood's End": {
-      "category": "Science Fiction",
       "summary": "Benevolent aliens arrive and give Earth a golden age of peace, but the price is the end of humanity as we know it."
     },
     "Mattimeo": {
-      "category": "Fantasy",
       "summary": "Part of Brian Jacques' Redwall series. When a vengeful fox kidnaps the children of Redwall Abbey, including his son Mattimeo, the warrior mouse Matthias sets out to bring them home."
     },
     "Crying in H Mart": {
-      "category": "Biography",
       "summary": "Memoir of a young girl losing her mother to cancer."
     },
     "Every Tool's A Hammer: Life Is What You Make It": {
-      "category": "Biography",
       "summary": "MythBusters co-host and creator (\"maker\") talking about his life's journey as a creative technical artist and his advice for budding technical artists."
     },
     "Notes on Being a Man": {
-      "category": "Biography",
       "summary": "Scott Galloway's case that young men are struggling, and his blunt advice on work, relationships and character."
     },
     "Bhagavad Gita": {
-      "category": "Personal Development",
       "summary": "Foundational text of Hinduism. On the eve of a great battle, the warrior Arjuna freezes with doubt, and Krishna teaches him about duty, action and the self."
     },
     "The Splendid and the Vile": {
-      "category": "History",
       "summary": "Winston Churchill's first year as prime minister, as the Blitz falls on London, seen through his family and inner circle."
     },
     "1929: Inside the Greatest Crash in Wall Street History": {
-      "category": "History",
       "summary": "The bankers, politicians and ordinary speculators behind the boom of the 1920s and the crash that brought it down."
     },
     "The Midnight Library": {
-      "category": "General Fiction",
       "summary": "Between life and death, the protagonist finds a library where every book lets her live one of the lives she could have had."
     },
     "The Correspondent": {
-      "category": "General Fiction",
       "summary": "Told entirely in letters, a retired lawyer in her seventies confronts the regrets and losses of her life through her habit of writing to everyone."
     },
     "The Distant Land of my Father": {
-      "category": "General Fiction",
       "summary": "A daughter's story of her charismatic father, an American who stays in Shanghai through the Japanese occupation and the Communist takeover."
     },
     "The Rise and Fall of the Dinosaurs: A New History of a Lost World": {
-      "category": "General Non-Fiction",
       "summary": "The full arc of the dinosaurs, from their humble start after a mass extinction to their long reign and the asteroid that ended it."
     },
     "Misbehaving: The Making of Behavioral Economics": {
-      "category": "General Non-Fiction",
       "summary": "Required reading for my Behavioral Economics class, but very approachable for a general audience. Nobel Prize-winning economist and University of Chicago professor Richard Thaler's account of how he and a few allies showed that real people don't behave the way economic models assume."
     },
     "The Social Animal: Hidden Sources of Love, Character, and Achievement": {
-      "category": "General Non-Fiction",
       "summary": "Through the lives of two fictional people, David Brooks shows how much of love, character and success is shaped by the unconscious mind."
     }
   }
