@@ -152,36 +152,64 @@ async function books() {
   const h = rows.findIndex((r) => r.some((c) => c.text === "Title"));
   if (h < 0) throw new Error("Books sheet: no header row with a Title column");
   const col = (name) => rows[h].findIndex((c) => c.text.toLowerCase().startsWith(name));
-  const C = { title: col("title"), author: col("author"), color: col("color"), published: col("year published"), summary: col("summary") };
+  const C = { title: col("title"), author: col("author"), color: col("color"), published: col("year published"),
+    summary: col("summary"), genre: col("genre"), kind: col("f/") };
   if (C.color < 0) throw new Error("Books sheet: no Color column");
 
-  // One-sentence summaries: a "Summary" column in the sheet wins, otherwise data/book-notes.json.
+  // Summaries, categories and series live in data/book-notes.json; a "Summary" column in the sheet wins.
   const notes = JSON.parse(await readFile("data/book-notes.json", "utf8").catch(() => "{}"));
+  const noteFor = (t) => (notes.books || {})[t] || {};
+  const seriesOf = (t) => Object.entries(notes.series || {}).find(([, s]) => s.order.includes(t));
   // Reuse covers found on earlier runs so Open Library is only asked about new books.
   const prev = JSON.parse(await readFile("data/books.json", "utf8").catch(() => "{}"));
   const known = new Map((prev.books || []).map((b) => [`${b.title}|${b.author}`, { cover: b.cover }]));
 
-  const list = [];
-  let total = 0;
+  // Without a category in book-notes.json, fall back on the sheet's own columns.
+  const guessCategory = (genre, kind) => {
+    if (/science fiction|sci-?fi/i.test(genre)) return "Science Fiction";
+    if (/fantasy/i.test(genre)) return "Fantasy";
+    if (/^bio$/i.test(kind) || /memoir|biograph/i.test(genre)) return "Biography";
+    if (/^(pd|pr)$/i.test(kind)) return "Personal Development";
+    if (/history/i.test(genre)) return "History";
+    return /^f$/i.test(kind) ? "General Fiction" : "General Non-Fiction";
+  };
+
+  const all = [];
   for (const r of rows.slice(h + 1)) {
     const cell = (i) => (i >= 0 && r[i] ? r[i].text : "");
     const title = cell(C.title);
     if (!title) continue;
-    total++;
-    if (!isBlue(r[C.color] && r[C.color].bg)) continue; // blue = a book I really appreciated
-    const author = cell(C.author);
-    const found = known.get(`${title}|${author}`) ?? (await lookUp(title, author));
+    all.push({ title, author: cell(C.author), published: cell(C.published), summary: cell(C.summary),
+      genre: cell(C.genre), kind: cell(C.kind), blue: isBlue(r[C.color] && r[C.color].bg) });
+  }
+  // Blue = a book I really appreciated. A series counts as a whole: if any book in it is blue,
+  // every book of that series read this year is shown, in series order.
+  const likedSeries = new Set(all.filter((b) => b.blue).map((b) => (seriesOf(b.title) || [])[0]).filter(Boolean));
+
+  const list = [];
+  for (const [i, b] of all.entries()) {
+    const ser = seriesOf(b.title);
+    if (!b.blue && !(ser && likedSeries.has(ser[0]))) continue;
+    const note = noteFor(b.title);
+    const found = known.get(`${b.title}|${b.author}`) ?? (await lookUp(b.title, b.author));
     list.push({
-      title, author, cover: found.cover || "",
-      // Only the sheet's own year: Open Library's publication years proved unreliable.
-      published: cell(C.published),
-      summary: cell(C.summary) || notes[title] || "",
+      title: b.title, author: b.author, cover: found.cover || "",
+      published: b.published, // only the sheet's own year: Open Library's years proved unreliable
+      summary: b.summary || note.summary || "",
+      category: note.category || (ser && ser[1].category) || guessCategory(b.genre, b.kind),
+      series: ser ? ser[0] : "", seriesIndex: ser ? ser[1].order.indexOf(b.title) : -1,
+      readOrder: i,
     });
   }
-  list.reverse(); // most recently read first
-  await writeFile("data/books.json", JSON.stringify({ updated: new Date().toISOString(), year: BOOKS_YEAR, read: total, books: list }, null, 2));
+  // Series intros go on the first book of the series shown.
+  for (const [name, ser] of Object.entries(notes.series || {})) {
+    const first = list.filter((b) => b.series === name).sort((a, b) => a.seriesIndex - b.seriesIndex)[0];
+    if (first && ser.intro) first.intro = ser.intro;
+  }
+  await writeFile("data/books.json", JSON.stringify({ updated: new Date().toISOString(), year: BOOKS_YEAR, read: all.length,
+    categoryOrder: notes.categoryOrder || [], books: list }, null, 2));
   const missing = list.filter((b) => !b.summary).map((b) => b.title);
-  console.log(`Books: ${list.length} liked of ${total} read${missing.length ? `; no summary yet for: ${missing.join(", ")}` : ""}`);
+  console.log(`Books: ${list.length} shown of ${all.length} read${missing.length ? `; no summary yet for: ${missing.join(", ")}` : ""}`);
 }
 
 // Looks up a cover on Open Library (free, no key).

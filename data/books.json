@@ -1,126 +1,248 @@
 {
-  "updated": "2026-12-06T20:16:36.067Z",
+  "updated": "2026-12-06T20:57:32.682Z",
   "year": 2026,
   "read": 35,
+  "categoryOrder": [
+    "Science Fiction",
+    "Fantasy",
+    "Biography",
+    "Personal Development",
+    "History",
+    "General Fiction",
+    "General Non-Fiction"
+  ],
   "books": [
     {
-      "title": "Neuromancer",
-      "author": "William Gibson",
-      "cover": "https://covers.openlibrary.org/b/id/283860-L.jpg",
-      "published": "1984",
-      "summary": "A burned-out hacker is hired for one last job, a heist through cyberspace that leads him toward a powerful artificial intelligence."
-    },
-    {
-      "title": "Termination Shock",
-      "author": "Neal Stephenson",
-      "cover": "https://covers.openlibrary.org/b/id/11412286-L.jpg",
+      "title": "The Splendid and the Vile",
+      "author": "Erik Larson",
+      "cover": "https://covers.openlibrary.org/b/id/9293917-L.jpg",
       "published": "2020",
-      "summary": "A Texas billionaire launches a rogue scheme to cool the overheating planet, setting off consequences that ripple around the world."
-    },
-    {
-      "title": "Mattimeo",
-      "author": "Brian Jacques",
-      "cover": "https://covers.openlibrary.org/b/id/3236209-L.jpg",
-      "published": "",
-      "summary": "When a vengeful fox kidnaps the children of Redwall Abbey, including his son Mattimeo, the warrior mouse Matthias sets out to bring them home."
-    },
-    {
-      "title": "Foundation",
-      "author": "Isaac Asimov",
-      "cover": "https://covers.openlibrary.org/b/id/14612610-L.jpg",
-      "published": "",
-      "summary": "As the Galactic Empire begins to collapse, mathematician Hari Seldon sets up a Foundation to shorten the dark age to come."
-    },
-    {
-      "title": "Crying in H Mart",
-      "author": "Michelle Zauner",
-      "cover": "https://covers.openlibrary.org/b/id/10462708-L.jpg",
-      "published": "",
-      "summary": "Musician Michelle Zauner's memoir of losing her Korean mother to cancer and holding on to her through food."
-    },
-    {
-      "title": "Every Tool's A Hammer: Life Is What You Make It",
-      "author": "Adam Savage",
-      "cover": "https://covers.openlibrary.org/b/id/10161033-L.jpg",
-      "published": "2019",
-      "summary": "The MythBusters co-host on how he makes things, from lists and deadlines to tools, mistakes and the joy of the process."
-    },
-    {
-      "title": "Childhood's End",
-      "author": "Arthur C. Clarke",
-      "cover": "https://covers.openlibrary.org/b/id/210200-L.jpg",
-      "published": "1954",
-      "summary": "Benevolent aliens arrive and give Earth a golden age of peace, but the price is the end of humanity as we know it."
-    },
-    {
-      "title": "The Midnight Library",
-      "author": "Matt Haig",
-      "cover": "https://covers.openlibrary.org/b/id/10313767-L.jpg",
-      "published": "2020",
-      "summary": "Between life and death, Nora Seed finds a library where every book lets her live one of the lives she could have had."
-    },
-    {
-      "title": "Bhagavad Gita",
-      "author": "Vedic Scholars, Easwaran",
-      "cover": "",
-      "published": "3000 BC",
-      "summary": "On the eve of a great battle, the warrior Arjuna freezes with doubt, and Krishna teaches him about duty, action and the self."
-    },
-    {
-      "title": "1929: Inside the Greatest Crash in Wall Street History",
-      "author": "Andrew Ross Sorkin",
-      "cover": "https://covers.openlibrary.org/b/id/15161980-L.jpg",
-      "published": "2025",
-      "summary": "The bankers, politicians and ordinary speculators behind the boom of the 1920s and the crash that brought it down."
-    },
-    {
-      "title": "Notes on Being a Man",
-      "author": "Scott Galloway",
-      "cover": "https://covers.openlibrary.org/b/id/15179655-L.jpg",
-      "published": "2025",
-      "summary": "Scott Galloway's case that young men are struggling, and his blunt advice on work, relationships and character."
-    },
-    {
-      "title": "The Social Animal: Hidden Sources of Love, Character, and Achievement",
-      "author": "David Brooks",
-      "cover": "https://covers.openlibrary.org/b/id/6712786-L.jpg",
-      "published": "2012",
-      "summary": "Through the lives of two fictional people, David Brooks shows how much of love, character and success is shaped by the unconscious mind."
-    },
-    {
-      "title": "The Distant Land of my Father",
-      "author": "Bo Caldwell",
-      "cover": "https://covers.openlibrary.org/b/id/7999477-L.jpg",
-      "published": "2001",
-      "summary": "A daughter's story of her charismatic father, an American who stays in Shanghai through the Japanese occupation and the Communist takeover."
-    },
-    {
-      "title": "The Correspondent",
-      "author": "Virginia Evans",
-      "cover": "https://covers.openlibrary.org/b/id/15254278-L.jpg",
-      "published": "2025",
-      "summary": "Told entirely in letters, a retired lawyer in her seventies confronts the regrets and losses of her life through her habit of writing to everyone."
-    },
-    {
-      "title": "Misbehaving: The Making of Behavioral Economics",
-      "author": "Richard Thaler",
-      "cover": "https://covers.openlibrary.org/b/id/8270508-L.jpg",
-      "published": "2015",
-      "summary": "Richard Thaler's account of how he and a few allies showed that real people don't behave the way economic models assume."
+      "summary": "Winston Churchill's first year as prime minister, as the Blitz falls on London, seen through his family and inner circle.",
+      "category": "History",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 0
     },
     {
       "title": "The Rise and Fall of the Dinosaurs: A New History of a Lost World",
       "author": "Steve Brusatte",
       "cover": "https://covers.openlibrary.org/b/id/8797646-L.jpg",
       "published": "2018",
-      "summary": "The full arc of the dinosaurs, from their humble start after a mass extinction to their long reign and the asteroid that ended it."
+      "summary": "The full arc of the dinosaurs, from their humble start after a mass extinction to their long reign and the asteroid that ended it.",
+      "category": "History",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 1
     },
     {
-      "title": "The Splendid and the Vile",
-      "author": "Erik Larson",
-      "cover": "https://covers.openlibrary.org/b/id/9293917-L.jpg",
+      "title": "Misbehaving: The Making of Behavioral Economics",
+      "author": "Richard Thaler",
+      "cover": "https://covers.openlibrary.org/b/id/8270508-L.jpg",
+      "published": "2015",
+      "summary": "Required reading for my Behavioral Economics class, but very approachable for a general audience. Nobel Prize-winning economist and University of Chicago professor Richard Thaler's account of how he and a few allies showed that real people don't behave the way economic models assume.",
+      "category": "General Non-Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 3
+    },
+    {
+      "title": "The Correspondent",
+      "author": "Virginia Evans",
+      "cover": "https://covers.openlibrary.org/b/id/15254278-L.jpg",
+      "published": "2025",
+      "summary": "Told entirely in letters, a retired lawyer in her seventies confronts the regrets and losses of her life through her habit of writing to everyone.",
+      "category": "General Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 4
+    },
+    {
+      "title": "The Distant Land of my Father",
+      "author": "Bo Caldwell",
+      "cover": "https://covers.openlibrary.org/b/id/7999477-L.jpg",
+      "published": "2001",
+      "summary": "A daughter's story of her charismatic father, an American who stays in Shanghai through the Japanese occupation and the Communist takeover.",
+      "category": "General Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 9
+    },
+    {
+      "title": "The Social Animal: Hidden Sources of Love, Character, and Achievement",
+      "author": "David Brooks",
+      "cover": "https://covers.openlibrary.org/b/id/6712786-L.jpg",
+      "published": "2012",
+      "summary": "Through the lives of two fictional people, David Brooks shows how much of love, character and success is shaped by the unconscious mind.",
+      "category": "General Non-Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 10
+    },
+    {
+      "title": "Notes on Being a Man",
+      "author": "Scott Galloway",
+      "cover": "https://covers.openlibrary.org/b/id/15179655-L.jpg",
+      "published": "2025",
+      "summary": "Scott Galloway's case that young men are struggling, and his blunt advice on work, relationships and character.",
+      "category": "Biography",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 15
+    },
+    {
+      "title": "1929: Inside the Greatest Crash in Wall Street History",
+      "author": "Andrew Ross Sorkin",
+      "cover": "https://covers.openlibrary.org/b/id/15161980-L.jpg",
+      "published": "2025",
+      "summary": "The bankers, politicians and ordinary speculators behind the boom of the 1920s and the crash that brought it down.",
+      "category": "History",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 18
+    },
+    {
+      "title": "Bhagavad Gita",
+      "author": "Vedic Scholars, Easwaran",
+      "cover": "",
+      "published": "3000 BC",
+      "summary": "Foundational text of Hinduism. On the eve of a great battle, the warrior Arjuna freezes with doubt, and Krishna teaches him about duty, action and the self.",
+      "category": "Personal Development",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 19
+    },
+    {
+      "title": "The Midnight Library",
+      "author": "Matt Haig",
+      "cover": "https://covers.openlibrary.org/b/id/10313767-L.jpg",
       "published": "2020",
-      "summary": "Winston Churchill's first year as prime minister, as the Blitz falls on London, seen through his family and inner circle."
+      "summary": "Between life and death, the protagonist finds a library where every book lets her live one of the lives she could have had.",
+      "category": "General Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 20
+    },
+    {
+      "title": "Childhood's End",
+      "author": "Arthur C. Clarke",
+      "cover": "https://covers.openlibrary.org/b/id/210200-L.jpg",
+      "published": "1954",
+      "summary": "Benevolent aliens arrive and give Earth a golden age of peace, but the price is the end of humanity as we know it.",
+      "category": "Science Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 21
+    },
+    {
+      "title": "Redwall",
+      "author": "Brian Jacques",
+      "cover": "https://covers.openlibrary.org/b/id/2325082-L.jpg",
+      "published": "1986",
+      "summary": "A young mouse, Matthias, rises to defend Redwall Abbey from the warlord rat Cluny the Scourge.",
+      "category": "Fantasy",
+      "series": "Redwall",
+      "seriesIndex": 0,
+      "readOrder": 23,
+      "intro": "This year I picked up an old middle school favorite, Brian Jacques' Redwall series."
+    },
+    {
+      "title": "The Bellmaker",
+      "author": "Brian Jacques",
+      "cover": "https://covers.openlibrary.org/b/id/109994-L.jpg",
+      "published": "",
+      "summary": "Joseph the Bellmaker's daughter Mariel and her companions journey south to free the land of Southsward from Nagru the Foxwolf.",
+      "category": "Fantasy",
+      "series": "Redwall",
+      "seriesIndex": 6,
+      "readOrder": 24
+    },
+    {
+      "title": "Mossflower",
+      "author": "Brian Jacques",
+      "cover": "https://covers.openlibrary.org/b/id/234848-L.jpg",
+      "published": "1988",
+      "summary": "In this prequel, the warrior mouse Martin joins the creatures of Mossflower Wood to overthrow the tyrant wildcat Tsarmina.",
+      "category": "Fantasy",
+      "series": "Redwall",
+      "seriesIndex": 1,
+      "readOrder": 25
+    },
+    {
+      "title": "Salamandastron",
+      "author": "Brian Jacques",
+      "cover": "https://covers.openlibrary.org/b/id/2069290-L.jpg",
+      "published": "",
+      "summary": "As a deadly fever spreads through Redwall, the weasel Ferahgo the Assassin lays siege to the badger lord's mountain fortress of Salamandastron.",
+      "category": "Fantasy",
+      "series": "Redwall",
+      "seriesIndex": 4,
+      "readOrder": 26
+    },
+    {
+      "title": "Every Tool's A Hammer: Life Is What You Make It",
+      "author": "Adam Savage",
+      "cover": "https://covers.openlibrary.org/b/id/10161033-L.jpg",
+      "published": "2019",
+      "summary": "MythBusters co-host and creator (\"maker\") talking about his life's journey as a creative technical artist and his advice for budding technical artists.",
+      "category": "Biography",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 27
+    },
+    {
+      "title": "Crying in H Mart",
+      "author": "Michelle Zauner",
+      "cover": "https://covers.openlibrary.org/b/id/10462708-L.jpg",
+      "published": "",
+      "summary": "Memoir of a young girl losing her mother to cancer.",
+      "category": "Biography",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 28
+    },
+    {
+      "title": "Foundation",
+      "author": "Isaac Asimov",
+      "cover": "https://covers.openlibrary.org/b/id/14612610-L.jpg",
+      "published": "",
+      "summary": "As the Galactic Empire begins to collapse, mathematician Hari Seldon sets up a Foundation to shorten the dark age to come.",
+      "category": "Science Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 30
+    },
+    {
+      "title": "Mattimeo",
+      "author": "Brian Jacques",
+      "cover": "https://covers.openlibrary.org/b/id/3236209-L.jpg",
+      "published": "",
+      "summary": "When a vengeful fox kidnaps the children of Redwall Abbey, including his son Mattimeo, the warrior mouse Matthias sets out to bring them home.",
+      "category": "Fantasy",
+      "series": "Redwall",
+      "seriesIndex": 2,
+      "readOrder": 32
+    },
+    {
+      "title": "Termination Shock",
+      "author": "Neal Stephenson",
+      "cover": "https://covers.openlibrary.org/b/id/11412286-L.jpg",
+      "published": "2020",
+      "summary": "A Texas billionaire launches a rogue scheme to cool the overheating planet, setting off consequences that ripple around the world.",
+      "category": "Science Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 33
+    },
+    {
+      "title": "Neuromancer",
+      "author": "William Gibson",
+      "cover": "https://covers.openlibrary.org/b/id/283860-L.jpg",
+      "published": "1984",
+      "summary": "A burned-out hacker is hired for one last job, a heist through cyberspace that leads him toward a powerful artificial intelligence.",
+      "category": "Science Fiction",
+      "series": "",
+      "seriesIndex": -1,
+      "readOrder": 34
     }
   ]
 }

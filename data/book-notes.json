@@ -1,19 +1,43 @@
 {
-  "The Splendid and the Vile": "Winston Churchill's first year as prime minister, as the Blitz falls on London, seen through his family and inner circle.",
-  "The Rise and Fall of the Dinosaurs: A New History of a Lost World": "The full arc of the dinosaurs, from their humble start after a mass extinction to their long reign and the asteroid that ended it.",
-  "Misbehaving: The Making of Behavioral Economics": "Richard Thaler's account of how he and a few allies showed that real people don't behave the way economic models assume.",
-  "The Correspondent": "Told entirely in letters, a retired lawyer in her seventies confronts the regrets and losses of her life through her habit of writing to everyone.",
-  "The Distant Land of my Father": "A daughter's story of her charismatic father, an American who stays in Shanghai through the Japanese occupation and the Communist takeover.",
-  "The Social Animal: Hidden Sources of Love, Character, and Achievement": "Through the lives of two fictional people, David Brooks shows how much of love, character and success is shaped by the unconscious mind.",
-  "Notes on Being a Man": "Scott Galloway's case that young men are struggling, and his blunt advice on work, relationships and character.",
-  "1929: Inside the Greatest Crash in Wall Street History": "The bankers, politicians and ordinary speculators behind the boom of the 1920s and the crash that brought it down.",
-  "Bhagavad Gita": "On the eve of a great battle, the warrior Arjuna freezes with doubt, and Krishna teaches him about duty, action and the self.",
-  "The Midnight Library": "Between life and death, Nora Seed finds a library where every book lets her live one of the lives she could have had.",
-  "Childhood's End": "Benevolent aliens arrive and give Earth a golden age of peace, but the price is the end of humanity as we know it.",
-  "Every Tool's A Hammer: Life Is What You Make It": "The MythBusters co-host on how he makes things, from lists and deadlines to tools, mistakes and the joy of the process.",
-  "Crying in H Mart": "Musician Michelle Zauner's memoir of losing her Korean mother to cancer and holding on to her through food.",
-  "Foundation": "As the Galactic Empire begins to collapse, mathematician Hari Seldon sets up a Foundation to shorten the dark age to come.",
-  "Mattimeo": "When a vengeful fox kidnaps the children of Redwall Abbey, including his son Mattimeo, the warrior mouse Matthias sets out to bring them home.",
-  "Termination Shock": "A Texas billionaire launches a rogue scheme to cool the overheating planet, setting off consequences that ripple around the world.",
-  "Neuromancer": "A burned-out hacker is hired for one last job, a heist through cyberspace that leads him toward a powerful artificial intelligence."
+  "_about": "Summaries and categories for the Books page. A 'Summary' column in the Reading Hub sheet overrides the summary here. Books without a category here are sorted using the sheet's Genre and F/NF/Bio/PD columns.",
+
+  "categoryOrder": ["Science Fiction", "Fantasy", "Biography", "Personal Development", "History", "General Fiction", "General Non-Fiction"],
+
+  "series": {
+    "Redwall": {
+      "category": "Fantasy",
+      "order": ["Redwall", "Mossflower", "Mattimeo", "Mariel of Redwall", "Salamandastron", "Martin the Warrior", "The Bellmaker", "Outcast of Redwall", "Pearls of Lutra", "The Long Patrol", "Marlfox", "The Legend of Luke", "Lord Brocktree", "Taggerung", "Triss", "Loamhedge", "Rakkety Tam", "High Rhulain", "Eulalia!", "Doomwyte", "The Sable Quean", "The Rogue Crew"],
+      "intro": "This year I picked up an old middle school favorite, Brian Jacques' Redwall series."
+    }
+  },
+
+  "books": {
+    "Neuromancer": { "category": "Science Fiction", "summary": "A burned-out hacker is hired for one last job, a heist through cyberspace that leads him toward a powerful artificial intelligence." },
+    "Termination Shock": { "category": "Science Fiction", "summary": "A Texas billionaire launches a rogue scheme to cool the overheating planet, setting off consequences that ripple around the world." },
+    "Foundation": { "category": "Science Fiction", "summary": "As the Galactic Empire begins to collapse, mathematician Hari Seldon sets up a Foundation to shorten the dark age to come." },
+    "Childhood's End": { "category": "Science Fiction", "summary": "Benevolent aliens arrive and give Earth a golden age of peace, but the price is the end of humanity as we know it." },
+
+    "Redwall": { "summary": "A young mouse, Matthias, rises to defend Redwall Abbey from the warlord rat Cluny the Scourge." },
+    "Mossflower": { "summary": "In this prequel, the warrior mouse Martin joins the creatures of Mossflower Wood to overthrow the tyrant wildcat Tsarmina." },
+    "Mattimeo": { "summary": "When a vengeful fox kidnaps the children of Redwall Abbey, including his son Mattimeo, the warrior mouse Matthias sets out to bring them home." },
+    "Salamandastron": { "summary": "As a deadly fever spreads through Redwall, the weasel Ferahgo the Assassin lays siege to the badger lord's mountain fortress of Salamandastron." },
+    "The Bellmaker": { "summary": "Joseph the Bellmaker's daughter Mariel and her companions journey south to free the land of Southsward from Nagru the Foxwolf." },
+
+    "Crying in H Mart": { "category": "Biography", "summary": "Memoir of a young girl losing her mother to cancer." },
+    "Every Tool's A Hammer: Life Is What You Make It": { "category": "Biography", "summary": "MythBusters co-host and creator (\"maker\") talking about his life's journey as a creative technical artist and his advice for budding technical artists." },
+    "Notes on Being a Man": { "category": "Biography", "summary": "Scott Galloway's case that young men are struggling, and his blunt advice on work, relationships and character." },
+
+    "Bhagavad Gita": { "category": "Personal Development", "summary": "Foundational text of Hinduism. On the eve of a great battle, the warrior Arjuna freezes with doubt, and Krishna teaches him about duty, action and the self." },
+
+    "The Splendid and the Vile": { "category": "History", "summary": "Winston Churchill's first year as prime minister, as the Blitz falls on London, seen through his family and inner circle." },
+    "1929: Inside the Greatest Crash in Wall Street History": { "category": "History", "summary": "The bankers, politicians and ordinary speculators behind the boom of the 1920s and the crash that brought it down." },
+    "The Rise and Fall of the Dinosaurs: A New History of a Lost World": { "category": "History", "summary": "The full arc of the dinosaurs, from their humble start after a mass extinction to their long reign and the asteroid that ended it." },
+
+    "The Midnight Library": { "category": "General Fiction", "summary": "Between life and death, the protagonist finds a library where every book lets her live one of the lives she could have had." },
+    "The Correspondent": { "category": "General Fiction", "summary": "Told entirely in letters, a retired lawyer in her seventies confronts the regrets and losses of her life through her habit of writing to everyone." },
+    "The Distant Land of my Father": { "category": "General Fiction", "summary": "A daughter's story of her charismatic father, an American who stays in Shanghai through the Japanese occupation and the Communist takeover." },
+
+    "Misbehaving: The Making of Behavioral Economics": { "category": "General Non-Fiction", "summary": "Required reading for my Behavioral Economics class, but very approachable for a general audience. Nobel Prize-winning economist and University of Chicago professor Richard Thaler's account of how he and a few allies showed that real people don't behave the way economic models assume." },
+    "The Social Animal: Hidden Sources of Love, Character, and Achievement": { "category": "General Non-Fiction", "summary": "Through the lives of two fictional people, David Brooks shows how much of love, character and success is shaped by the unconscious mind." }
+  }
 }
