@@ -38,4 +38,4 @@ Remove the tag and double-click again to take a photo down. `scripts/sync-featur
 
 ## Books (books.html)
 
-Reads the Reading Hub's 2026 tab, published to the web as CSV, every morning. Each January: in Sheets, File → Share → Publish to web → pick the new year's tab → CSV, then put that link in `BOOKS_CSV` (and the year in `BOOKS_YEAR`) at the top of `scripts/fetch-feeds.mjs`.
+Shows only the books whose **Color** cell is shaded blue in the Reading Hub's 2026 tab (published to the web), refreshed every morning. One-sentence summaries come from a **Summary** column in the sheet if you add one, otherwise from `data/book-notes.json`. Each January: publish the new year's tab and put its link in `BOOKS_URL` (as `…/pubhtml/sheet?headers=false&gid=<gid>`) and the year in `BOOKS_YEAR` at the top of `scripts/fetch-feeds.mjs`.
