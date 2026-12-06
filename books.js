@@ -1,5 +1,5 @@
 // Books page: renders data/books.json, built each morning from the Reading Hub sheet
-// by scripts/fetch-feeds.mjs. Books are grouped by category; series books in series order.
+// by scripts/fetch-feeds.mjs. Books are grouped by category, most recently read first.
 (function () {
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const safe = (u) => (/^https:\/\//.test(u || "") ? u : "");
@@ -9,7 +9,7 @@
     const cover = safe(b.cover)
       ? `<div class="bk-cover"><img loading="lazy" src="${esc(b.cover)}" alt="Cover of ${esc(b.title)}" /></div>`
       : `<div class="bk-cover bk-none" aria-hidden="true">${esc(b.title)}</div>`;
-    const summary = [b.intro, b.summary].filter(Boolean).map(esc).join(" ");
+    const summary = esc(b.summary);
     return `<li class="bk-book">${cover}
       <div class="bk-text">
         <h3 class="bk-title">${esc(b.title)}</h3>
@@ -27,8 +27,7 @@
       const order = [...(data.categoryOrder || [])];
       books.forEach((b) => { if (!order.includes(b.category)) order.push(b.category); });
       root.innerHTML = order.map((cat) => {
-        const group = books.filter((b) => b.category === cat).sort((a, b) =>
-          a.series && a.series === b.series ? a.seriesIndex - b.seriesIndex : b.readOrder - a.readOrder);
+        const group = books.filter((b) => b.category === cat).sort((a, b) => b.readOrder - a.readOrder);
         if (!group.length) return "";
         return `<section class="bk-group"><h2>${esc(cat)}</h2><ol class="bk-grid">${group.map(bookHtml).join("")}</ol></section>`;
       }).join("");

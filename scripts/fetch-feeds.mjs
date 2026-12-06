@@ -156,10 +156,9 @@ async function books() {
     summary: col("summary"), genre: col("genre"), kind: col("f/") };
   if (C.color < 0) throw new Error("Books sheet: no Color column");
 
-  // Summaries, categories and series live in data/book-notes.json; a "Summary" column in the sheet wins.
+  // Summaries and categories live in data/book-notes.json; a "Summary" column in the sheet wins.
   const notes = JSON.parse(await readFile("data/book-notes.json", "utf8").catch(() => "{}"));
   const noteFor = (t) => (notes.books || {})[t] || {};
-  const seriesOf = (t) => Object.entries(notes.series || {}).find(([, s]) => s.order.includes(t));
   // Reuse covers found on earlier runs so Open Library is only asked about new books.
   const prev = JSON.parse(await readFile("data/books.json", "utf8").catch(() => "{}"));
   const known = new Map((prev.books || []).map((b) => [`${b.title}|${b.author}`, { cover: b.cover }]));
@@ -182,29 +181,19 @@ async function books() {
     all.push({ title, author: cell(C.author), published: cell(C.published), summary: cell(C.summary),
       genre: cell(C.genre), kind: cell(C.kind), blue: isBlue(r[C.color] && r[C.color].bg) });
   }
-  // Blue = a book I really appreciated. A series counts as a whole: if any book in it is blue,
-  // every book of that series read this year is shown, in series order.
-  const likedSeries = new Set(all.filter((b) => b.blue).map((b) => (seriesOf(b.title) || [])[0]).filter(Boolean));
 
   const list = [];
   for (const [i, b] of all.entries()) {
-    const ser = seriesOf(b.title);
-    if (!b.blue && !(ser && likedSeries.has(ser[0]))) continue;
+    if (!b.blue) continue; // blue = a book I really appreciated
     const note = noteFor(b.title);
     const found = known.get(`${b.title}|${b.author}`) ?? (await lookUp(b.title, b.author));
     list.push({
       title: b.title, author: b.author, cover: found.cover || "",
       published: b.published, // only the sheet's own year: Open Library's years proved unreliable
       summary: b.summary || note.summary || "",
-      category: note.category || (ser && ser[1].category) || guessCategory(b.genre, b.kind),
-      series: ser ? ser[0] : "", seriesIndex: ser ? ser[1].order.indexOf(b.title) : -1,
+      category: note.category || guessCategory(b.genre, b.kind),
       readOrder: i,
     });
-  }
-  // Series intros go on the first book of the series shown.
-  for (const [name, ser] of Object.entries(notes.series || {})) {
-    const first = list.filter((b) => b.series === name).sort((a, b) => a.seriesIndex - b.seriesIndex)[0];
-    if (first && ser.intro) first.intro = ser.intro;
   }
   await writeFile("data/books.json", JSON.stringify({ updated: new Date().toISOString(), year: BOOKS_YEAR, read: all.length,
     categoryOrder: notes.categoryOrder || [], books: list }, null, 2));
