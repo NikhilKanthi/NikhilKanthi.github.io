@@ -2,6 +2,7 @@
 //   data/medium.json     every post in the Medium feed (home shows 3, writing.html shows all)
 //   data/instagram.json  the whole Instagram feed (home shows 9, photos.html pages through all)
 //   data/featured.json   the hand-picked photos in img/featured/ (rotation on photos.html)
+//   data/books.json      this year's tab of the Reading Hub sheet (books.html)
 // Runs every morning in GitHub Actions (.github/workflows/deploy.yml). Locally:
 //   node scripts/fetch-feeds.mjs
 // Instagram needs the IG_TOKEN environment variable; without it data/instagram.json is left alone.
@@ -11,6 +12,10 @@ const MEDIUM_USER = "nikhilkanthi";
 // @nikhilandcamera's Instagram account ID (from the Meta dashboard; not a secret).
 const IG_USER_ID = "17841415556543328";
 const IG_MAX = 1000; // safety cap on how many posts to pull
+// The Reading Hub's 2026 tab, published to the web as CSV (File → Share → Publish to web).
+// Each January: publish the new year's tab and paste its CSV link here.
+const BOOKS_CSV = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRM31q8FHbO2WjMWozq0P5fvqlrlc_bf6KAy1n6FMADxqd_ev_hrpov1lpuiqnTPNQ7Jgbt7sEQY6h5/pub?gid=355209892&single=true&output=csv";
+const BOOKS_YEAR = 2026;
 
 const decode = (s) =>
   s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
@@ -115,8 +120,84 @@ async function featured() {
   console.log(`Featured: ${photos.length} photos`);
 }
 
+// Minimal CSV parser (handles quoted fields with commas, quotes and newlines).
+function parseCsv(text) {
+  const rows = []; let row = [], field = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') q = false;
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ",") { row.push(field); field = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && text[i + 1] === "\n") i++;
+      row.push(field); rows.push(row); row = []; field = "";
+    } else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+
+async function books() {
+  const res = await fetch(BOOKS_CSV, { redirect: "follow" });
+  if (!res.ok) throw new Error(`Books sheet returned ${res.status}`);
+  const rows = parseCsv(await res.text());
+  const h = rows.findIndex((r) => r.some((c) => c.trim() === "Title"));
+  if (h < 0) throw new Error("Books sheet: no header row with a Title column");
+  const col = (name) => rows[h].findIndex((c) => c.trim().toLowerCase().startsWith(name));
+  const C = { title: col("title"), author: col("author"), genre: col("genre"), finished: col("date finished"), format: col("format"), kind: col("f/"), published: col("year published") };
+  const kinds = { F: "Fiction", NF: "Nonfiction", BIO: "Biography & memoir", PD: "Personal development", PR: "Personal development" };
+  // The sheet's goal lives in a cell like "Goal: 37 books".
+  const goal = Number((rows.flat().find((c) => /^goal:/i.test(c.trim())) || "").replace(/\D+/g, "")) || null;
+
+  // Reuse covers found on earlier runs so Open Library is only asked about new books.
+  const prev = JSON.parse(await readFile("data/books.json", "utf8").catch(() => "{}"));
+  const known = new Map((prev.books || []).map((b) => [`${b.title}|${b.author}`, { cover: b.cover }]));
+
+  const list = [];
+  for (const r of rows.slice(h + 1)) {
+    const title = (r[C.title] || "").trim();
+    if (!title) continue;
+    const author = (r[C.author] || "").trim();
+    const [m, d, y] = (r[C.finished] || "").trim().split("/").map(Number);
+    const year = !y ? BOOKS_YEAR : y < 100 ? 2000 + y : y; // "10/18" means this year
+    const finished = m && d ? `${year}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}` : "";
+    const found = known.get(`${title}|${author}`) ?? (await lookUp(title, author));
+    const sheetYear = (r[C.published] || "").trim();
+    list.push({
+      title, author, finished, cover: found.cover || "",
+      // Only the sheet's own year: Open Library's publication years proved unreliable.
+      published: sheetYear,
+      genre: (r[C.genre] || "").trim(),
+      format: (r[C.format] || "").trim(),
+      kind: kinds[(r[C.kind] || "").trim().toUpperCase()] || "",
+    });
+  }
+  list.sort((a, b) => (b.finished || "").localeCompare(a.finished || ""));
+  await writeFile("data/books.json", JSON.stringify({ updated: new Date().toISOString(), year: BOOKS_YEAR, goal, books: list }, null, 2));
+  console.log(`Books: ${list.length} (${list.filter((b) => b.cover).length} with covers)`);
+}
+
+// Looks up a cover on Open Library (free, no key).
+async function lookUp(title, author) {
+  const clean = title.split(":")[0].trim();
+  for (const q of [`title=${encodeURIComponent(clean)}&author=${encodeURIComponent(author)}`, `q=${encodeURIComponent(clean + " " + author)}`]) {
+    try {
+      const r = await fetch(`https://openlibrary.org/search.json?${q}&limit=10&fields=cover_i,author_name`, { headers: { "User-Agent": "personal-site books page" } });
+      const j = await r.json();
+      // Only trust a match whose author shares the last name in the sheet (avoids e.g. Dostoevsky's The Idiot for Batuman's).
+      const last = author.split(/[,&]/)[0].trim().split(/\s+/).pop().toLowerCase();
+      const hit = (j.docs || []).find((d) => d.cover_i && (!last || (d.author_name || []).some((a) => a.toLowerCase().includes(last))));
+      if (hit) return { cover: `https://covers.openlibrary.org/b/id/${hit.cover_i}-L.jpg` };
+    } catch {}
+  }
+  return { cover: "" };
+}
+
 let failed = false;
-for (const job of [medium, instagram, featured]) {
+for (const job of [medium, instagram, featured, books]) {
   try { await job(); } catch (e) { failed = true; console.error(e.message); }
 }
 // A feed failure should not take the site down: the last good data stays in place.

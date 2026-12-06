@@ -1,0 +1,357 @@
+{
+  "updated": "2026-12-06T19:49:36.263Z",
+  "year": 2026,
+  "goal": 37,
+  "books": [
+    {
+      "title": "Neuromancer",
+      "author": "William Gibson",
+      "finished": "2026-11-29",
+      "cover": "https://covers.openlibrary.org/b/id/283860-L.jpg",
+      "published": "1984",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Termination Shock",
+      "author": "Neal Stephenson",
+      "finished": "2026-11-15",
+      "cover": "https://covers.openlibrary.org/b/id/11412286-L.jpg",
+      "published": "2020",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Mattimeo",
+      "author": "Brian Jacques",
+      "finished": "2026-11-02",
+      "cover": "https://covers.openlibrary.org/b/id/3236209-L.jpg",
+      "published": "",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "When Life Nearly Died",
+      "author": "Michael J Benton",
+      "finished": "2026-10-24",
+      "cover": "",
+      "published": "",
+      "genre": "Paleontology",
+      "format": "Audiobook",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "Foundation",
+      "author": "Isaac Asimov",
+      "finished": "2026-10-18",
+      "cover": "https://covers.openlibrary.org/b/id/14612610-L.jpg",
+      "published": "",
+      "genre": "Science Fiction",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Last Lecture",
+      "author": "Randy Pausch",
+      "finished": "2026-09-23",
+      "cover": "https://covers.openlibrary.org/b/id/6423395-L.jpg",
+      "published": "",
+      "genre": "Memoir",
+      "format": "Physical",
+      "kind": "Biography & memoir"
+    },
+    {
+      "title": "Crying in H Mart",
+      "author": "Michelle Zauner",
+      "finished": "2026-09-18",
+      "cover": "https://covers.openlibrary.org/b/id/10462708-L.jpg",
+      "published": "",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Biography & memoir"
+    },
+    {
+      "title": "Every Tool's A Hammer: Life Is What You Make It",
+      "author": "Adam Savage",
+      "finished": "2026-09-15",
+      "cover": "https://covers.openlibrary.org/b/id/10161033-L.jpg",
+      "published": "2019",
+      "genre": "Engineering/Crafts",
+      "format": "Audiobook",
+      "kind": "Biography & memoir"
+    },
+    {
+      "title": "Salamandastron",
+      "author": "Brian Jacques",
+      "finished": "2026-09-09",
+      "cover": "https://covers.openlibrary.org/b/id/2069290-L.jpg",
+      "published": "",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Mossflower",
+      "author": "Brian Jacques",
+      "finished": "2026-09-05",
+      "cover": "https://covers.openlibrary.org/b/id/234848-L.jpg",
+      "published": "1988",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Bellmaker",
+      "author": "Brian Jacques",
+      "finished": "2026-09-01",
+      "cover": "https://covers.openlibrary.org/b/id/109994-L.jpg",
+      "published": "",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Redwall",
+      "author": "Brian Jacques",
+      "finished": "2026-08-30",
+      "cover": "https://covers.openlibrary.org/b/id/2325082-L.jpg",
+      "published": "1986",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Widow",
+      "author": "John Grisham",
+      "finished": "2026-08-27",
+      "cover": "https://covers.openlibrary.org/b/id/15138476-L.jpg",
+      "published": "2025",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Childhood's End",
+      "author": "Arthur C. Clarke",
+      "finished": "2026-08-24",
+      "cover": "https://covers.openlibrary.org/b/id/210200-L.jpg",
+      "published": "1954",
+      "genre": "Literature",
+      "format": "Physical",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Midnight Library",
+      "author": "Matt Haig",
+      "finished": "2026-08-21",
+      "cover": "https://covers.openlibrary.org/b/id/10313767-L.jpg",
+      "published": "2020",
+      "genre": "Literature",
+      "format": "Physical",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Bhagavad Gita",
+      "author": "Vedic Scholars, Easwaran",
+      "finished": "2026-08-18",
+      "cover": "",
+      "published": "3000 BC",
+      "genre": "Theology",
+      "format": "Physical",
+      "kind": "Personal development"
+    },
+    {
+      "title": "1929: Inside the Greatest Crash in Wall Street History",
+      "author": "Andrew Ross Sorkin",
+      "finished": "2026-08-15",
+      "cover": "https://covers.openlibrary.org/b/id/15161980-L.jpg",
+      "published": "2025",
+      "genre": "Journalism/History",
+      "format": "Audiobook",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "Bad Company: Private Equity and the Death of the American Dream",
+      "author": "Megan Greenwell",
+      "finished": "2026-07-17",
+      "cover": "https://covers.openlibrary.org/b/id/15095717-L.jpg",
+      "published": "2025",
+      "genre": "Journalism/Business",
+      "format": "Audiobook",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "The Idiot",
+      "author": "Elif Batuman",
+      "finished": "2026-07-11",
+      "cover": "https://covers.openlibrary.org/b/id/8054401-L.jpg",
+      "published": "",
+      "genre": "Literature",
+      "format": "Physical",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Notes on Being a Man",
+      "author": "Scott Galloway",
+      "finished": "2026-07-10",
+      "cover": "https://covers.openlibrary.org/b/id/15179655-L.jpg",
+      "published": "2025",
+      "genre": "Memoir",
+      "format": "Audiobook",
+      "kind": "Biography & memoir"
+    },
+    {
+      "title": "Sky Time in Gray's River: Living for Keeps in a Forgotten Place",
+      "author": "Robert Pyle",
+      "finished": "2026-05-31",
+      "cover": "https://covers.openlibrary.org/b/id/257012-L.jpg",
+      "published": "2007",
+      "genre": "Nature",
+      "format": "Physical",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "Waking Up: A Guide to Spirituality Without Religion",
+      "author": "Sam Harris",
+      "finished": "2026-04-27",
+      "cover": "https://covers.openlibrary.org/b/id/7311247-L.jpg",
+      "published": "",
+      "genre": "Meditation",
+      "format": "Audiobook",
+      "kind": "Personal development"
+    },
+    {
+      "title": "On Writing",
+      "author": "Stephen King",
+      "finished": "2026-04-26",
+      "cover": "https://covers.openlibrary.org/b/id/9255939-L.jpg",
+      "published": "",
+      "genre": "Writing",
+      "format": "Physical",
+      "kind": "Personal development"
+    },
+    {
+      "title": "Inglorious Empire: What the British Did to India",
+      "author": "Shashi Tharoor",
+      "finished": "2026-04-10",
+      "cover": "https://covers.openlibrary.org/b/id/8866894-L.jpg",
+      "published": "",
+      "genre": "History",
+      "format": "Audiobook",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "The Social Animal: Hidden Sources of Love, Character, and Achievement",
+      "author": "David Brooks",
+      "finished": "2026-04-02",
+      "cover": "https://covers.openlibrary.org/b/id/6712786-L.jpg",
+      "published": "2012",
+      "genre": "Literature",
+      "format": "Physical",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "The Distant Land of my Father",
+      "author": "Bo Caldwell",
+      "finished": "2026-03-20",
+      "cover": "https://covers.openlibrary.org/b/id/7999477-L.jpg",
+      "published": "2001",
+      "genre": "Literature",
+      "format": "Physical",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Mountain in the Sea",
+      "author": "Ray Nayler",
+      "finished": "2026-03-13",
+      "cover": "https://covers.openlibrary.org/b/id/14642507-L.jpg",
+      "published": "2022",
+      "genre": "Science Fiction",
+      "format": "Physical",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Mastery of Love",
+      "author": "Don Miguel Ruiz",
+      "finished": "2026-03-01",
+      "cover": "https://covers.openlibrary.org/b/id/924527-L.jpg",
+      "published": "1999",
+      "genre": "Psychology",
+      "format": "Physical",
+      "kind": "Personal development"
+    },
+    {
+      "title": "The Rise and Reign of the Mammals: A New History, from the Shadow of the Dinosaurs to Us",
+      "author": "Steve Brusatte",
+      "finished": "2026-02-21",
+      "cover": "https://covers.openlibrary.org/b/id/13548048-L.jpg",
+      "published": "2022",
+      "genre": "Paleontology",
+      "format": "Audiobook",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "Parable of the Sower",
+      "author": "Octavia Butler",
+      "finished": "2026-02-21",
+      "cover": "https://covers.openlibrary.org/b/id/10466266-L.jpg",
+      "published": "1993",
+      "genre": "Literature",
+      "format": "E-Book",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Correspondent",
+      "author": "Virginia Evans",
+      "finished": "2026-02-16",
+      "cover": "https://covers.openlibrary.org/b/id/15254278-L.jpg",
+      "published": "2025",
+      "genre": "Literature",
+      "format": "Physical",
+      "kind": "Fiction"
+    },
+    {
+      "title": "Misbehaving: The Making of Behavioral Economics",
+      "author": "Richard Thaler",
+      "finished": "2026-02-08",
+      "cover": "https://covers.openlibrary.org/b/id/8270508-L.jpg",
+      "published": "2015",
+      "genre": "Behavioral Science",
+      "format": "Physical",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "Remarkably Bright Creatures",
+      "author": "Shelby Van Pelt",
+      "finished": "2026-01-08",
+      "cover": "https://covers.openlibrary.org/b/id/12019989-L.jpg",
+      "published": "2022",
+      "genre": "Fiction",
+      "format": "Physical",
+      "kind": "Fiction"
+    },
+    {
+      "title": "The Rise and Fall of the Dinosaurs: A New History of a Lost World",
+      "author": "Steve Brusatte",
+      "finished": "2026-01-05",
+      "cover": "https://covers.openlibrary.org/b/id/8797646-L.jpg",
+      "published": "2018",
+      "genre": "Paleontology",
+      "format": "Audiobook",
+      "kind": "Nonfiction"
+    },
+    {
+      "title": "The Splendid and the Vile",
+      "author": "Erik Larson",
+      "finished": "2026-01-04",
+      "cover": "https://covers.openlibrary.org/b/id/9293917-L.jpg",
+      "published": "2020",
+      "genre": "History",
+      "format": "Physical",
+      "kind": "Nonfiction"
+    }
+  ]
+}

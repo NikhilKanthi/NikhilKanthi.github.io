@@ -5,6 +5,7 @@ My personal site: photographs, writing and career. Plain HTML, CSS and JavaScrip
 - `index.html`: home page, with a preview of the latest photos and essays
 - `photos.html`: a rotating featured slideshow plus the full Instagram feed
 - `writing.html`: every essay from the Medium feed
+- `books.html`: this year's books, from the Reading Hub sheet's published tab (covers from Open Library)
 - `career.html`: the résumé, written out (with `resume.pdf` to download)
 - `data/*.json`: feed data, refreshed every morning by `.github/workflows/deploy.yml`
 - `scripts/fetch-feeds.mjs`: the script that refreshes it (`node scripts/fetch-feeds.mjs`)
@@ -34,3 +35,7 @@ The daily run refreshes the token, so it never expires as long as the site keeps
 2. Double-click **Update Website Photos** on the Desktop.
 
 Remove the tag and double-click again to take a photo down. `scripts/sync-featured.py` makes 2400px web copies and 600px thumbnails, strips camera and location metadata, and publishes. Originals are never changed or uploaded.
+
+## Books (books.html)
+
+Reads the Reading Hub's 2026 tab, published to the web as CSV, every morning. Each January: in Sheets, File → Share → Publish to web → pick the new year's tab → CSV, then put that link in `BOOKS_CSV` (and the year in `BOOKS_YEAR`) at the top of `scripts/fetch-feeds.mjs`.
