@@ -1,6 +1,6 @@
 /* Books page (books.html). Shared tokens come from styles.css; classes here start with bk-. */
 .bk-intro { padding: 8px 0 32px; border-top: 0; }
-.bk-lede { font: 400 clamp(20px, 2.6vw, 26px)/1.4 var(--serif); color: var(--muted); margin: 0; }
+.bk-lede { font: 400 18px/1.5 var(--serif); color: var(--muted); margin: 0; }
 
 /* Cover on the left, title, author and a one-line summary beside it */
 .bk-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 36px 40px; }

@@ -20,6 +20,14 @@ load("data/medium.json").then((feed) => {
     </a>`).join("");
 });
 
+// The one photo tagged "Home" in Finder (scripts/sync-featured.py), shown large above the feed.
+load("data/home.json").then((home) => {
+  if (!home || !home.src) return;
+  const fig = $("home-photo");
+  fig.innerHTML = `<img src="${esc(home.src)}" alt="${esc(home.alt || "Photograph by Nikhil Kanthi")}" />`;
+  fig.hidden = false;
+});
+
 load("data/instagram.json").then((feed) => {
   const photos = (feed?.photos ?? []).slice(0, 9);
   const profile = feed?.profile ?? "https://www.instagram.com/nikhilandcamera/";

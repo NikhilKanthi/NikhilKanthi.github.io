@@ -2,20 +2,20 @@
 
 .wr-head { padding: 8px 0 40px; }
 .wr-title { font: 600 clamp(56px, 12vw, 128px)/0.95 var(--serif); letter-spacing: -0.035em; margin: 0 0 24px; }
-.wr-sub { font: 400 clamp(19px, 2.2vw, 24px)/1.45 var(--serif); color: var(--muted); max-width: 44ch; margin: 0; }
+.wr-sub { font: 400 18px/1.5 var(--serif); color: var(--muted); max-width: 44ch; margin: 0; }
 .wr-follow { display: inline-block; margin-top: 6px; font: 500 15px var(--sans); color: var(--accent); white-space: nowrap; }
 
 .wr-loading { color: var(--muted); padding: 40px 0; }
 
 /* Shared bits */
-.wr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.wr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-style: italic; color: var(--muted); margin: 0 0 10px; }
 .wr-meta .wr-dot { opacity: .5; }
 .wr-tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0 0 16px; }
 .wr-tags li { font-size: 12px; line-height: 1; padding: 6px 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); background: var(--card); }
 .wr-img { display: block; overflow: hidden; border-radius: 8px; background: var(--line); }
 .wr-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
 .wr-img:hover img { transform: scale(1.025); }
-.wr-img-ph { display: flex; align-items: center; justify-content: center; font: 600 clamp(48px, 8vw, 96px) var(--serif); color: var(--muted); background: linear-gradient(135deg, var(--card), var(--line)); }
+.wr-img-ph { display: flex; align-items: center; justify-content: center; font: 400 48px var(--serif); color: var(--muted); background: linear-gradient(135deg, var(--card), var(--line)); }
 .wr-hl { text-transform: none; color: var(--ink); }
 .wr-hl a { text-decoration: none; }
 .wr-hl a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -27,8 +27,8 @@
 .wr-lead { padding: 0 0 72px; }
 .wr-lead .wr-img { aspect-ratio: 16 / 9; border-radius: 10px; margin-bottom: 40px; }
 .wr-lead-text { max-width: 760px; }
-.wr-lead .wr-hl { font: 600 clamp(36px, 6.4vw, 72px)/1.04 var(--serif); letter-spacing: -0.025em; margin: 0 0 28px; }
-.wr-lead .wr-body { font: 400 clamp(18px, 1.9vw, 21px)/1.65 var(--serif); }
+.wr-lead .wr-hl { font: 500 30px/1.15 var(--serif); letter-spacing: 0; margin: 0 0 18px; }
+.wr-lead .wr-body { font: 400 17px/1.65 var(--serif); }
 .wr-lead .wr-body p:first-child::first-letter { float: left; font: 600 4.2em/0.82 var(--serif); padding: 6px 10px 0 0; color: var(--accent); }
 .wr-cta-big { display: inline-block; margin-top: 12px; padding: 14px 26px; border: 1px solid var(--ink); border-radius: 99px; font: 500 16px var(--sans); text-decoration: none; }
 .wr-cta-big:hover { background: var(--ink); color: var(--bg); }
@@ -38,7 +38,7 @@
 .wr-row { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; padding: 64px 0; border-bottom: 1px solid var(--line); }
 .wr-row:nth-child(even) .wr-img { order: 2; }
 .wr-row .wr-img { aspect-ratio: 4 / 3; }
-.wr-row .wr-hl { font: 600 clamp(28px, 3.6vw, 44px)/1.1 var(--serif); letter-spacing: -0.02em; margin: 0 0 18px; }
+.wr-row .wr-hl { font: 500 22px/1.2 var(--serif); letter-spacing: 0; margin: 0 0 10px; }
 .wr-row .wr-body { color: var(--muted); font-size: 17px; line-height: 1.65; margin: 0 0 18px;
   display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
 .wr-row .wr-body p { margin: 0; display: inline; }
@@ -46,8 +46,8 @@
 
 /* End / empty cards */
 .wr-end { display: block; margin: 72px 0 24px; padding: clamp(40px, 7vw, 80px) clamp(24px, 6vw, 72px); border: 1px solid var(--line); border-radius: 12px; background: var(--card); text-decoration: none; text-align: center; }
-.wr-end-k { display: block; font: 600 13px var(--sans); text-transform: uppercase; letter-spacing: .12em; color: var(--accent); margin-bottom: 14px; }
-.wr-end-t { display: block; font: 600 clamp(32px, 5vw, 56px)/1.05 var(--serif); letter-spacing: -0.02em; margin-bottom: 14px; }
+.wr-end-k { display: block; font: italic 400 16px var(--serif); color: var(--muted); margin-bottom: 8px; }
+.wr-end-t { display: block; font: 500 26px/1.15 var(--serif); letter-spacing: 0; margin-bottom: 8px; }
 .wr-end-s { display: block; color: var(--muted); }
 .wr-end:hover .wr-end-t { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
 

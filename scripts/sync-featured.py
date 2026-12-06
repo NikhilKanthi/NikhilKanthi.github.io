@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Publish the photos you've tagged "Website" in Finder to the Selected work section of photos.html.
+"""Publish the photos you've tagged "Website" in Finder to the Selected work section of photos.html,
+and the one photo tagged "Home" to the top of the home page.
 
 How to choose photos:
   In Finder, select photos in ~/Desktop/Photography Portfolio (any subfolder), right-click,
@@ -14,6 +15,7 @@ import json, os, plistlib, re, subprocess, sys
 
 SOURCE = os.path.expanduser("~/Desktop/Photography Portfolio")
 TAG = "Website"
+HOME_TAG = "Home"  # the one photo shown large on the home page
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(SITE, "img", "featured")
 THUMBS = os.path.join(OUT, "thumbs")
@@ -64,6 +66,28 @@ def make_copy(src, dest, size, quality):
     strip_metadata(dest)
 
 
+def set_home_photo(home):
+    """The photo tagged "Home" becomes img/home.jpg, shown large on the home page."""
+    out, meta = os.path.join(SITE, "img", "home.jpg"), os.path.join(SITE, "data", "home.json")
+    if not home:
+        print(f'No photo tagged "{HOME_TAG}"; the home page shows no large photo.')
+        for f in (out, meta):
+            if os.path.exists(f):
+                os.remove(f)
+        return
+    p = max(home, key=os.path.getmtime)
+    if len(home) > 1:
+        print(f'  {len(home)} photos are tagged "{HOME_TAG}"; using the most recently changed one. Remove the tag from the others.')
+    current = json.load(open(meta)).get("source") if os.path.exists(meta) else None
+    if current != os.path.relpath(p, SOURCE) or not os.path.exists(out) or os.path.getmtime(out) < os.path.getmtime(p):
+        print(f"  home page photo: {os.path.relpath(p, SOURCE)}")
+        make_copy(p, out, 2400, 84)
+    name = os.path.splitext(os.path.basename(p))[0]
+    alt = "Photograph by Nikhil Kanthi" if re.match(r"^(dsc|img|_?mg|dji)[-_]?\d+$", name, re.I) else re.sub(r"[-_ ]*\d+$", "", name).strip(" ,-_")
+    with open(meta, "w") as fh:
+        json.dump({"src": "img/home.jpg", "alt": alt, "source": os.path.relpath(p, SOURCE)}, fh, indent=2)
+
+
 def slug(path):
     rel = os.path.splitext(os.path.relpath(path, SOURCE))[0]
     return re.sub(r"[^a-z0-9]+", "-", rel.lower()).strip("-") + ".jpg"
@@ -74,12 +98,17 @@ def main():
         sys.exit(f"Can't find {SOURCE}")
     os.makedirs(THUMBS, exist_ok=True)
 
-    tagged = []
+    tagged, home = [], []
     for root, _, files in os.walk(SOURCE):
         for f in sorted(files):
             p = os.path.join(root, f)
-            if f.lower().endswith(EXTS) and TAG in tags_of(p):
+            if not f.lower().endswith(EXTS):
+                continue
+            tags = tags_of(p)
+            if TAG in tags:
                 tagged.append(p)
+            if HOME_TAG in tags:
+                home.append(p)
     print(f'Found {len(tagged)} photo(s) tagged "{TAG}".')
 
     wanted = set()
@@ -111,6 +140,7 @@ def main():
     with open(os.path.join(SITE, "data", "featured-captions.json"), "w") as fh:
         json.dump(captions, fh, indent=2, sort_keys=True)
 
+    set_home_photo(home)
     subprocess.run(["node", "scripts/fetch-feeds.mjs"], cwd=SITE, capture_output=True)  # refresh data/featured.json
     if "--no-publish" in sys.argv:
         print("Not published (--no-publish).")
@@ -137,7 +167,7 @@ def push():
 
 
 def publish(total):
-    git("add", "-A", "img/featured", "data/featured.json", "data/featured-captions.json")
+    git("add", "-A", "img/featured", "data/featured.json", "data/featured-captions.json", "img/home.jpg", "data/home.json")
     changed = [l[3:] for l in git("diff", "--cached", "--name-status").stdout.splitlines()]
     if not changed:
         if git("status", "-sb").stdout.find("ahead") != -1:
@@ -154,7 +184,7 @@ def publish(total):
         git("commit", "-qm", f"Update selected photos ({min(i + 3, len(added))} of {len(added)} changes)")
         push()
         print(f"  uploaded {min(i + 3, len(added))}/{len(added)}")
-    git("add", "-A", "img/featured", "data/featured.json", "data/featured-captions.json")
+    git("add", "-A", "img/featured", "data/featured.json", "data/featured-captions.json", "img/home.jpg", "data/home.json")
     if git("diff", "--cached", "--quiet", check=False).returncode:
         git("commit", "-qm", f"Update selected photos ({total})")
         push()
